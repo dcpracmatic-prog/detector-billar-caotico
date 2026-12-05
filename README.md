@@ -230,10 +230,13 @@ Tres matices honestos, medidos:
    se alcanza cuando las fases están alineadas (control de
    fase constante: $\|S_{\text{Nic},0.5}\| = 1.0000$ exacto).
    Las dos formas son el mismo detector.
-3. **La órbita regular $\pi/4$ también da 0.**
+3. **La órbita regular $\pi/4$ también da 0, y exacto.**
    Con la fase de la velocidad en cada choque,
-   $\|Z_{\text{Nic}}\| = 0.0000$ exacto desde n=500, porque sus
-   4 fases (45°, 135°, 225°, 315°) suman exactamente 0.
+   $\|Z_{\text{Nic}}\| = \sqrt{2}/n^2$ exacto (3.5e-9 a
+   n=20,000, pendiente log-log $-2.000$), porque sus 4 fases
+   (45°, 135°, 225°, 315°) suman 0 en cada ciclo y solo queda
+   el residuo del gradiente de pesos. Colapsa incluso más
+   rápido que el caos ($1/\sqrt{n}$).
    $Z_{\text{Nic}}$ mide la media del fasor, no el caos en sí:
    distingue caos de orden con media no nula, no de orden con
    media cero.

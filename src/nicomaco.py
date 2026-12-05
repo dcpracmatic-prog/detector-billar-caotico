@@ -34,7 +34,10 @@ del centro. Ojo honesto: Z_Nic es casi el promedio simple, la
 rampa de Nicómaco solo lo corrige en O(1/n); y si la media de las
 fases es cero (por ejemplo, la órbita regular de pi/4, que cicla
 4 fases cuya media es 0), Z_Nic colapsa igual que en caos: mide
-la media del fasor, no el caos en sí.
+la media del fasor, no el caos en sí. En pi/4 el colapso es
+incluso exacto, |Z_Nic| = sqrt(2)/n^2 (pendiente -2): las 4
+fases se cancelan en cada ciclo y solo queda el residuo del
+gradiente de pesos.
 """
 import argparse
 import math

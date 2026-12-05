@@ -89,8 +89,8 @@ def main():
         z, _ = z_nic(r["fases"])
         print(f"Termómetro de Nicómaco |Z_Nic| = {abs(z):.4f} "
               f"(~0 en caos mezclado, ~1 en orden con media no nula; "
-              f"ojo: la órbita regular de pi/4 también da 0, porque "
-              f"sus 4 fases suman exactamente 0)")
+              f"ojo: la órbita regular de pi/4 también da ~0, "
+              f"sqrt(2)/n^2, porque sus 4 fases suman 0 en cada ciclo)")
     if a.m > 1:
         print("La fase se pierde por el caos; R se queda en 0.5. "
               "Esa es la coherencia que dibuja la mínima acción.")
