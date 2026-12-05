@@ -179,6 +179,56 @@ std 0.47). La nube es alargada en X por construcción. Lo que
 decide no es la forma visual, son los números: correlación
 $\sim 0$ y $D$ igual que el control remezclado.
 
+### Pitágoras 3D: tiempo, radio y fase
+
+El test 2D extendido a tres catetos ortogonales
+(`src/pitagoras3d.py`, `pitagoras3d.png`):
+
+- $\Delta k$: tiempo entre ceros consecutivos.
+- $\Delta r = \bigl||z_{i+1}| - |z_i|\bigr|$: diferencia de
+  módulos, ortogonal al ángulo.
+- $\Delta\theta = |\arg(z_{i+1}/z_i)|$: ángulo entre los
+  fasores, en $[0, \pi]$.
+- $D_3 = \sqrt{\Delta k_n^2 + \Delta r_n^2 + \Delta\theta_n^2}$,
+  cada cateto normalizado por su media.
+
+Medido, 16 ángulos, M=8, $\sigma=0.5$:
+
+| n | pares | $D_3$ media | CV medida | CV remezclado | diff |
+|---|---|---|---|---|---|
+| 15,000 | 4,437 | 2.0073 | 0.4575 | 0.4581 ± 0.0024 | −0.25 σ |
+| 20,000 | 5,906 | 2.0071 | 0.4621 | 0.4615 ± 0.0022 | +0.24 σ |
+
+Correlaciones (n=20,000): $\Delta k$ vs $\Delta r$ 0.0064,
+$\Delta k$ vs $\Delta\theta$ 0.0100, $\Delta r$ vs
+$\Delta\theta$ −0.0014. Medias condicionales de $\Delta r$ y
+$\Delta\theta$ por bin de $\Delta k$: planas en 1.00. El
+histograma de $D_3$ coincide bin por bin con el remezclado.
+
+Veredicto: **independencia total en las tres coordenadas**.
+No hay memoria oculta en tiempo, radio ni fase. Poisson se
+mantiene en 3D, igual que en 2D.
+
+Dos matices honestos:
+
+- **$\Delta\theta$ es ruido uniforme por construcción.**
+  Los dos fasores de un par de ceros son casi cero
+  ($|z| < 0.05$), así que el ángulo entre ellos es uniforme
+  en $[0, \pi]$: std medida 0.5785, uniforme predice
+  $1/\sqrt{3} = 0.5774$. El cateto $\theta$ no aporta
+  información más allá de la uniformidad; el test sigue
+  siendo válido, pero no hay que leerle más.
+- **La comparación con Nicómaco es solo una analogía.**
+  El resultado 3D es Pitágoras (suma de cuadrados de
+  variables independientes), no la identidad de Nicómaco
+  (pesos que suman $n^3$). Son dos ideas distintas que
+  comparten la palabra "suma", nada más.
+- La corrida independiente de Arturo a n=15,000 dio 4,384
+  pares y CV 0.4518 (remezclado 0.4534, −0.52 σ): mismo
+  veredicto, números dentro del ~1%. La diferencia pequeña
+  en el conteo de pares viene de su copia local del código,
+  como ya pasó con el ensamble descentrado.
+
 ## Nicómaco aplicado a la suma de fases
 
 La identidad de Nicómaco, $n^3 = \sum_{j=1}^{n} (n^2 - n + 2j - 1)$,
@@ -427,16 +477,19 @@ detector-billar-caotico/
   fig_barras.png      # figura 2 del informe: medias condicionales
   fig_histograma.png  # figura 3 del informe: D medida vs remezclada
   nicomaco.png        # Z_Nic colapsa como 1/sqrt(n), S_0.5 no
+  pitagoras3d.png     # D3 medida vs remezclada, medias condicionales
   barrido.csv         # 53 combinaciones del barrido de semillas
   src/sinai.py        # núcleo: paso, F, R, pool pi
   src/superposicion.py  # M trayectorias, pool compartido, C_fase y R(k)
   src/espiral.py      # la espiral zeta: S_sigma, ceros, espiral domesticada
   src/gue.py          # prueba de fuego: espacios entre ceros vs GUE
   src/pitagoras.py    # Pitágoras: Δk vs Δz, hipotenusa D vs control
+  src/pitagoras3d.py  # Pitágoras 3D: Δk, Δr, Δθ, hipotenusa D3
   src/nicomaco.py     # Nicómaco sobre fases: Z_Nic, S_Nic,sigma
   src/barrido.py      # barrido de semillas: ángulos x radios x inicios
   src/detector.py     # CLI + veredicto (ahora también reporta |Z_Nic|)
   tests/test_detector.py
   tests/test_espiral.py
   tests/test_nicomaco.py
+  tests/test_pitagoras3d.py
 ```
