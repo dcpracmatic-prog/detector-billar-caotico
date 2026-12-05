@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-We build a chaos and mixing detector on the Sinai billiard. Eight nearly identical trajectories run in a correlated trajectory ensemble,\footnote{In the project code this construction is called correlated superposition; here we use ``correlated trajectory ensemble'' to avoid confusion with quantum mechanics.} sharing a single pool of vectors: vectors enter every $\pi$ scatterer hits and cancel with their opposite; $R = $ cancellations / emitted tends to $1/2$ and $F$ tends to $1/2$. The emitted phases form a spiral resembling that of the zeta function, $S_\sigma$; its zeros (local minima of the mean phasor) are tested against GUE statistics and with a Pythagoras test in 2D and in 3D. Result: the zeros are close to Poisson --- Poisson-like, not exactly Poisson (Kolmogorov--Smirnov $D = 0.0344$, $p = 1.7\times10^{-6}$ against exact Poisson; GUE is rejected overwhelmingly, $D = 0.2701$) --- with no hidden memory, confirmed in 2D and in 3D, and a Nicom\'aco-weighted phase average collapses like $1/\sqrt{n}$ in chaos. The publishable result is the negative one, measured with 5,906 spacings between zeros and confirmed at large $N$ with 1.8 million spacings.
+We build a chaos and mixing detector on the Sinai billiard. Eight nearly identical trajectories run in a correlated trajectory ensemble,\footnote{In the project code this construction is called correlated superposition; here we use ``correlated trajectory ensemble'' to avoid confusion with quantum mechanics.} sharing a single pool of vectors: vectors enter every $\pi$ scatterer hits and cancel with their opposite; $R = $ cancellations / emitted tends to $1/2$ and $F$ tends to $1/2$. The emitted phases form a spiral resembling that of the zeta function, $S_\sigma$; its zeros (local minima of the mean phasor) are tested against GUE statistics and with a Pythagoras test in 2D and in 3D. Result: the zeros are close to Poisson --- Poisson-like, not exactly Poisson (Kolmogorov--Smirnov $D = 0.0344$, $p = 1.7\times10^{-6}$ against exact Poisson; GUE is rejected overwhelmingly, $D = 0.2701$) --- with no hidden memory, confirmed in 2D and in 3D, and a Nicom\'aco-weighted phase average collapses like $1/\sqrt{n}$ in chaos. The publishable result is the negative one, measured with 5,906 spacings between zeros and confirmed at large $N$ with 3.6 million spacings.
 \end{abstract}
 
 \section{Introduction}
@@ -37,11 +37,85 @@ The quantity $F$ measures how the energy is shared between the two directions. W
 \begin{equation}
 F = \sum_k w_k v_x^2 / n^3.
 \end{equation}
-Measured with $n = 50{,}000$ collisions, $F = 0.504455$. The value $1/2$ is not a new law: it is equipartition, the average of $v_x^2$ when the velocity is shared equally between the two directions. In the same experiment, the Lyapunov exponent measured by the Benettin method is $\lambda = 0.747500 \pm 0.014053$ per collision, which confirms chaos: two trajectories starting with a difference of $10^{-8}$ in angle separate exponentially until they saturate at the size of the box.
+Measured with $n = 50{,}000$ collisions, $F = 0.504455$. The value $1/2$ is not a new law: it is equipartition, the average of $v_x^2$ when the velocity is shared equally between the two directions. But $F \to 1/2$ alone does not imply mixing: the regular orbit $\pi/4$ also gives $E[\cos^2\phi] = 0.5$ exactly --- its four angles all have $\cos^2 = 1/2$ --- and $F = 0.5000$ exactly. $F \to 1/2$ is a signature of mixing only once there are scatterer hits; what distinguishes mixing is the uniformity of the angle and the hits on the disk. In the same experiment, the Lyapunov exponent measured by the Benettin method is $\lambda = 0.747500 \pm 0.014053$ per collision, which confirms chaos: two trajectories starting with a difference of $10^{-8}$ in angle separate exponentially until they saturate at the size of the box. The Benettin method has a noise floor: on the regular orbit $\pi/4$ it measures $\lambda = 0.0018$, not exactly 0, so the regularity threshold used here is 0.05, not 0.
 
 An earlier analysis had pointed to a supposed predictability horizon at $k = 2{,}040$ collisions, the first $k$ at which the difference in $F$ between two neighboring trajectories exceeds 0.01. That number is not a horizon: when the initial perturbation $\delta_0$ is changed, the crossing moves non-monotonically, with values 1,186, 2,040, 612 and 2,313 for $\delta_0 = 10^{-6}$, $10^{-8}$, $10^{-10}$ and $10^{-12}$. A real horizon should grow logarithmically and monotonically with $1/\delta_0$; here the crossing is a fluctuation of the cumulative average, not a physical threshold. That interpretation is withdrawn and the number is kept only as what it is: a threshold crossing in one concrete run.
 
 The M\"obius geometry of this project was also corrected. M\"obius is not a literal twist of the walls: it is a circle that counts first inside and then outside. The dynamics is that of the billiard in the box; the seam is the ray $y = 0$, $x > 0$, and each seam crossing changes side, inside $(+1)$ to outside $(-1)$. With $n = 50{,}000$ collisions there are 4,144 seam crossings, and $F$ splits as $F = F_{\mathrm{inside}} + F_{\mathrm{outside}} = 0.504455$, with the inside side at 49.1\% of the collisions and the outside at 50.9\%. No mirror in $y$ changes the dynamics, because the billiard is symmetric in $y$ and $F$ only sees $v_x^2$; what M\"obius contributes is the counting by laps, not a new force.
+
+
+\subsection{Formal definitions: regular, chaotic, mixed}
+
+\textbf{Regular.} A trajectory is regular if its largest Lyapunov exponent is zero and its motion is periodic or quasi-periodic: two neighboring initial conditions stay neighbors, with bounded separation and no exponential growth. Operative criterion: Benettin $\lambda < 0.05$. The threshold 0.05 is 25$\times$ the noise floor of the method, $\lambda = 0.0018$ measured on $\pi/4$, and 15$\times$ below the chaotic $\lambda \approx 0.75$. Control: the angle $\pi/4$ is an exact periodic orbit, cycling 4 directions (45$^\circ$, 135$^\circ$, 225$^\circ$, 315$^\circ$); it never touches the scatterer (0 hits at $n = 100{,}000$) and $\lambda = 0.0018 \approx 0$.
+
+\textbf{Chaos.} There is chaos if $\lambda > 0$: neighboring trajectories separate exponentially, $d_n \approx d_0\cdot e^{\lambda n}$, until they saturate at the size of the box. Operative criterion: Benettin $\lambda \geq 0.05$, confirmed by a second, independent measure: the slope of the logarithmic growth of the separation before saturation ($k = 1..26$).
+
+\begin{table}[htbp]
+\centering
+\caption{Benettin $\lambda$ and separation slope ($n = 5{,}000$, $\delta_0 = 10^{-8}$, $r = 0.35$, start $(-0.7, 0.2)$).}
+\begin{tabular}{lcc}
+\toprule
+Angle & $\lambda$ Benettin & Separation slope ($k = 1..26$) \\
+\midrule
+0.4321 & $0.7475 \pm 0.0141$ & 0.7665 ($R^2 > 0.95$) \\
+1.1234 & $0.7468 \pm 0.0142$ & --- \\
+1.5598 (slow) & $0.7539 \pm 0.0141$ & --- \\
+$\pi/4$ (regular) & $0.0018 \pm 0.0002$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two measures agree within 0.02. The ``slow'' angle 1.5598 has the same $\lambda$ as 0.4321: it is chaotic; what is slow is only the transient of $F$, not the dynamics.
+
+\textbf{Mixing.} There is mixing if correlations decay to zero and time averages converge to space averages (ergodicity, Birkhoff's theorem): for almost every initial condition the trajectory explores phase space with the invariant measure. Three measurable consequences: (1) the velocity angle is uniform in $[0, 2\pi)$ --- KS test against the uniform; exact consequence $E[\cos^2\phi] = 1/2$; (2) the velocity autocorrelation decays --- $C(\tau) \to 0$, the first lag below $1/e$ is 1 collision, $\tau_{\mathrm{int}}(|z|) \approx 1.35$; (3) the scatterer-hit rate is the geometric one (below). Operative criterion of the reference: mixed if $\lambda \geq 0.05$ and, at once, KS $p \geq 0.01$, $|E[\cos^2] - 1/2| \leq 0.02$, first lag below $1/e$ within 5 collisions, and $|\mathrm{rate} - \mathrm{geometric\ rate}| \leq 0.02$.
+
+\begin{table}[htbp]
+\centering
+\caption{Mixing checks on one trajectory ($n = 20{,}000$, $r = 0.35$).}
+\begin{tabular}{lccccc}
+\toprule
+Angle & KS $D$ & KS $p$ & $E[\cos^2]$ & $C_{vx}(1)$ & First lag $< 1/e$ \\
+\midrule
+0.4321 & 0.0093 & 0.064 & 0.5104 & $-0.344$ & 1 \\
+1.5598 & 0.0071 & 0.271 & 0.4940 & $-0.329$ & 1 \\
+$\pi/4$ & 0.1250 & $2.5\times10^{-272}$ & 0.5000 & $-0.000$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An honest warning: the KS $p$-value assumes independent samples; consecutive collision angles are weakly anticorrelated ($C(1) \approx -0.33$), so the true $p$ is somewhat larger than reported. No verdict changes: the chaotic $p$-values are far from the 0.01 threshold, and $\pi/4$'s is 270 orders of magnitude away.
+
+\subsection{Against known references}
+
+\textbf{Sinai (1970).} The dispersing billiard is K-mixing, hence mixing and ergodic, for almost every initial condition \cite{sinai1970}. What it guarantees: in the limit $n \to \infty$, time averages converge and correlations decay. What it does not say: at what rate, anything about a finite trajectory of $n = 20{,}000$, or anything about $F$ or $R$. That is why the detector needs its own operative criteria on top of the theorem.
+
+\textbf{Young (1998) and Dahlqvist (1996).} Young proves exponential decay of correlations for a class of dispersing billiards with finite horizon \cite{young1998}. Our box has \textit{infinite} horizon: there are corridors parallel to the walls (for example, horizontal flight at $y = 0.5$) that never touch the disk. The sharp result for our geometry is Dahlqvist's \cite{dahlqvist1996}: in continuous time, the velocity autocorrelation decays as $C(t) \sim c(R)/t$, not exponentially. Honest consequence: the ``mixing'' the detector measures is in \textit{collision index} (correlation dead in 1 collision), not in continuous time, where there is a $\sim 1/t$ tail. They are not the same, and one must not be sold as the other.
+
+\textbf{Scatterer-hit rate: a geometric prediction.} By the invariant measure of the billiard, the fraction of hits on the disk is the ratio of perimeters (mean-chord formula): $\mathrm{rate} = 2\pi r / (8 + 2\pi r)$, with mean free time between disk hits $\langle T_{\mathrm{disk}} \rangle = A_{\mathrm{free}} / (2r)$ and mean chord $\pi A_{\mathrm{free}} / (8 + 2\pi r)$, $A_{\mathrm{free}} = 4 - \pi r^2$. It is not a fit: it is an exact prediction of the invariant measure.
+
+\begin{table}[htbp]
+\centering
+\caption{Scatterer-hit rate: geometric prediction against the ensemble mean (16 angles, $n = 20{,}000$ per angle).}
+\begin{tabular}{lccc}
+\toprule
+$r$ & Geometric & Ensemble mean & Difference \\
+\midrule
+0.20 & 0.1358 & 0.1359 & $+0.0002$ \\
+0.35 & 0.2156 & 0.2160 & $+0.0004$ \\
+0.45 & 0.2611 & 0.2617 & $+0.0006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The prediction is right to better than 0.001 at all three radii (standard deviation between angles $\sim 0.003$). For $r = 0.35$: mean free time between disk hits 5.1645, mean chord 1.1136; a return to the disk takes 4.64 collisions on average.
+
+\textbf{The Lyapunov exponent against the literature.} No tabulated literature value exists for $\lambda$ per collision with $r = 0.35$ in a box of side 2; saying otherwise would be inventing it. The closest that exists is Dahlqvist's asymptotic formula for the disk-to-disk map in the limit $R' \to 0$: $\lambda_{\mathrm{map}} = -2 \log(R') + C$, with $C = 1 - 4 \log 2 + 27\zeta(3)/(2\pi^2)$ \cite{dahlqvist1996}. Converted ($\lambda_{\mathrm{map}} = \lambda$ per collision / rate): measured 3.467 against asymptotic 3.358, a difference of 3.3\%. That is reasonable agreement for an asymptotic formula outside its regime, not a precision verification.
+
+\textbf{Detector against references.} With $n = 20{,}000$, $M = 8$, $\delta = 10^{-8}$: $\pi/4$ is REGULAR by both the detector and the reference criteria; 0.4321 and 1.5598 are CHAOTIC AND MIXED by both. All three cases agree. The full comparison, with the values of $\lambda$, KS, $E[\cos^2]$, rate, $C_{vx}(1)$, $F$ and $R$ for each case, is in \texttt{FORMALIZACION.md} and is reproduced by \texttt{python3 src/formalizacion.py}.
+
+\subsection{Simulator hardening}
+
+Four real bugs were found and fixed in \texttt{src/sinai.py::paso} (2026-12-05): (1) angle 0 divided by zero, giving $t_y = -\infty$ and position $-\infty$/NaN; (2) an exact corner flipped only one velocity component and swallowed a zero-time step (the orbit took 3 steps per cycle instead of 2); (3) with $r = 0$, a ray through the origin recorded 1 phantom hit in 20,000 steps on a point scatterer; (4) reversibility was broken two ways --- the 1e-9 guard in $t_1$ blocked the re-hit at $t \approx 0$ when reversing, and a last step to a wall ended one segment early. The step is now an exact involution up to rounding: one-step return error $5.6\times10^{-17}$ on a wall and $1.0\times10^{-15}$ on the disk; $n = 5, 10, 20$ return within $100\cdot e^{0.75n}\cdot\varepsilon$; at $n = 50$ the error already saturates (1.58) and at $n = 1{,}000$ it is 1.02 --- that is chaos, not a bug. None of these cases occurs in a forward run, and the published values are identical before and after the fixes (verified): 1,404 emitted, 702 cancellations, $R = 0.5$, 375 zeros, $k_{\mathrm{dec}} = 21$. The full test suite is 74/74 (see Section 11).
 
 \section{Correlated trajectory ensemble, ipso facto}
 
@@ -94,7 +168,7 @@ Fraction $s > 2$ & 0.1256 & 0.026 & --- & 0.135 \\
 \end{tabular}
 \end{table}
 
-The verdict is clear on one side and qualified on the other: it is not GUE, but it is not exactly Poisson either. A formal Kolmogorov--Smirnov test on the 5,906 normalized spacings rejects exact Poisson: $D = 0.0344$, $p = 1.7\times10^{-6}$ (chi-squared $30.9$, 12 degrees of freedom, $p = 0.002$), while GUE is rejected overwhelmingly: $D = 0.2701$, $p \approx 0$ (chi-squared $31{,}871$, $p \approx 0$). The deviation from Poisson is small --- at most 3.4\% in the cumulative distribution, a deficit of very small spacings, with the maximum deviation at $s \approx 0.035$ --- and it is consistent with the weak short-range correlation of the phasor, $C(1) = -0.33$. The large-$N$ confirmation (500 beams on CPU, $N = 1{,}819{,}118$ spacings) gives the same picture: KS $D = 0.0357$ against the exponential and $D = 0.3106$ against GUE, with fraction $s < 0.2$ of 0.1568 against 0.1813 for Poisson. The spacings are close to Poisson --- Poisson-like, not exactly Poisson --- and GUE is out by an order of magnitude in $D$. The histogram tracks Poisson closely in each bin: for example, at $s = 0.12$ the measured density is 0.848 against 0.882 for Poisson and 0.050 for GUE.
+The verdict is clear on one side and qualified on the other: it is not GUE, but it is not exactly Poisson either. A formal Kolmogorov--Smirnov test on the 5,906 normalized spacings rejects exact Poisson: $D = 0.0344$, $p = 1.7\times10^{-6}$ (chi-squared $30.9$, 12 degrees of freedom, $p = 0.002$), while GUE is rejected overwhelmingly: $D = 0.2701$, $p \approx 0$ (chi-squared $31{,}871$, $p \approx 0$). The deviation from Poisson is small --- at most 3.4\% in the cumulative distribution, a deficit of very small spacings, with the maximum deviation at $s \approx 0.035$ --- and it is consistent with the weak short-range correlation of the phasor, $C(1) = -0.33$. The large-$N$ confirmation is the GPU run itself (version 3, 1,000 independent beams, $N = 3{,}641{,}807$ spacings): KS $D = 0.0358$ against the exponential and $D = 0.3108$ against GUE, with fraction $s < 0.2$ of 0.1577 against 0.1813 for Poisson. An independent CPU run at the same scale (500 beams, $N = 1{,}819{,}118$ spacings) gives the same picture: $D = 0.0357$ and $D = 0.3106$, fraction $s < 0.2$ of 0.1568. The spacings are close to Poisson --- Poisson-like, not exactly Poisson --- and GUE is out by an order of magnitude in $D$. The histogram tracks Poisson closely in each bin: for example, at $s = 0.12$ the measured density is 0.848 against 0.882 for Poisson and 0.050 for GUE.
 
 \begin{figure}[htbp]
 \centering
@@ -104,43 +178,91 @@ The verdict is clear on one side and qualified on the other: it is not GUE, but 
 
 \subsection{Timescale validation on GPU}
 
-To validate the timescales, we ran massive GPU simulations (3.6 million zeros). We measured the phasor correlation time to be $\sim$1 collision ($C_z(1) = -0.33$), while beam decoherence occurs at $\sim$21 collisions (theory $\ln(1/\delta)/\lambda \approx 24.6$). The $\sim$53-collision spacing follows purely from the Rayleigh statistics of local minima. The run used a Tesla T4, 182~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions, with 3,628,038 zeros in total. The scale argument is even stronger with the measured numbers: the correlation time ($\sim$1 collision) is far below the mean spacing between zeros ($\sim$55 collisions), so the zeros do not see each other and the spacings carry no memory.
+To validate the timescales, we ran massive GPU simulations (3.6 million zeros). We measured the phasor correlation time to be $\sim$1 collision ($C_z(1) = -0.3333$), while beam decoherence has median 22 collisions (mean 26.6; theory $\ln(1/\delta)/\lambda \approx 24.6$). The $\sim$55-collision spacing follows purely from the Rayleigh statistics of local minima. The run used a Tesla T4, 189~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions, with 3,642,807 zeros in total. Version 3 of the run uses 1,000 truly independent beams (seed 20261205); version 1 had only 16 distinct beams repeated $\sim$62 times each, so its central values are kept as reference but its error bars assumed an independence that did not hold. The scale argument is even stronger with the measured numbers: the correlation time ($\sim$1 collision) is far below the mean spacing between zeros ($\sim$55 collisions), so the zeros do not see each other and the spacings carry no memory.
 
 \begin{table}[htbp]
 \centering
-\caption{Timescales and Rayleigh checks: theory against the GPU run (Tesla T4, 1,000 beams, 3,628,038 zeros).}
+\caption{Timescales and Rayleigh checks: theory against the GPU run (Tesla T4, 1,000 beams, 3,642,807 zeros).}
 \begin{tabular}{lcc}
 \toprule
 Quantity & Theory & Measured (GPU) \\
 \midrule
-$C_z(1)$ & $-0.33$ (CPU) & $-0.3330$ \\
+$C_z(1)$ & $-0.33$ (CPU) & $-0.3333$ \\
+$C_v(1)$ & $-0.33$ (CPU) & $-0.3331$ \\
 First lag with $C_z < 1/e$ & 1 & 1 \\
-$\tau_{\mathrm{int}}(z)$ & $\sim$0.2 & 0.177 \\
-$\tau_{\mathrm{int}}(|z|)$ & $\sim$1.4 & 1.335 \\
-$C_{|z|}(1)$ & small positive & 0.1047 \\
+$\tau_{\mathrm{int}}(z)$ & $\sim$0.2 & 0.171 \\
+$\tau_{\mathrm{int}}(|z|)$ & $\sim$1.4 & 1.376 \\
+$C_{|z|}(1)$ & small positive & 0.1055 \\
 $E|z|^2$ & 0.125 & 0.1251 \\
 $E|z|$ & 0.3133 & 0.3159 \\
-$P(|z| < 0.05)$ & 0.0198 & 0.0187 \\
-Zero rate /1000 (i.i.d.) & 19.41 & $18.14 \pm 0.01$ \\
-Mean spacing (i.i.d.) & 51.51 & $55.10 \pm 0.03$ \\
-$k_{\mathrm{decoherence}}$ ($\ln(1/\delta)/\lambda$) & 24.6 & median 21 \\
+$P(|z| < 0.05)$ & 0.0198 & 0.0188 \\
+Zero rate /1000 (i.i.d.) & 19.41 & $18.21 \pm 0.01$ \\
+Mean spacing (i.i.d.) & 51.51 & $54.88 \pm 0.03$ \\
+$k_{\mathrm{decoherence}}$ ($\ln(1/\delta)/\lambda$) & 24.6 & median 22 (mean 26.6) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The remaining numbers agree as well: median spacing 39.0 collisions, mean decoherence 22.8, quartiles $Q_{25} = 20$, $Q_{75} = 25$, and measured-to-theory rate ratio 0.934. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
+The remaining numbers agree as well: median spacing 38.0 collisions, mean decoherence 26.6, quartiles $Q_{25} = 20$, $Q_{75} = 25$, fraction with $k_{\mathrm{dec}} \leq 30$ of 0.921, and measured-to-theory rate ratio 0.938. The mean decoherence rose from 22.8 in version 1 to 26.6 while the median barely moved (21 $\to$ 22): with varied starting positions the decoherence distribution has a long right tail --- some beams take much longer to open up. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
+
+Reading the table honestly: the rate and the mean spacing are reciprocals of each other (1000/18.21 = 54.91 against 54.88 measured); $E|z|^2$, $E|z|$ and $P(|z| < 0.05)$ are three views of a single Rayleigh $\sigma$ ($\sigma^2 = 1/16$, fixed by $M = 8$); the KS $D$, the fraction $s < 0.2$, the variance and $\chi^2$ are functionals of one empirical spacing CDF. The twelve independent quantities of the project are listed in \texttt{MEDICIONES.md}. $F$ and $R$, by contrast, are independent of each other (correlation 0.062 across the 50 chaotic rows of the seed sweep; $F$ converges as $1/\sqrt{n}$, $R$ as pool/emitted $\sim 1/n$). $C_v(1)$ is the same quantity as $C_z(1)$ measured on a single trajectory (they differ by 0.0002).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{correlacion.png}
-\caption{Phasor autocorrelation $C_z(\tau)$ on GPU (Tesla T4, 1,000 beams of 8 trajectories, 200,000 collisions each). $C_z(1) = -0.3330$; the first lag below $1/e$ is 1: the phasor forgets its direction in one collision.}
+\caption{Phasor autocorrelation $C_z(\tau)$ on GPU (Tesla T4, 1,000 beams of 8 trajectories, 200,000 collisions each). $C_z(1) = -0.3333$; the first lag below $1/e$ is 1: the phasor forgets its direction in one collision.}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{histograma-espaciados.png}
-\caption{Histogram of the $N = 3{,}627{,}038$ spacings between zeros on GPU, normalized, against the exponential (Poisson) curve. Mean spacing 55.10 collisions. KS $D = 0.0356$ against Poisson and $D = 0.3092$ against GUE; fraction $s < 0.2$ is 0.1705 (Poisson 0.1813). Close to Poisson, not exactly Poisson; GUE rejected. The labels inside the figure are in Spanish; the data are the GPU run.}
+\caption{Histogram of the $N = 3{,}641{,}807$ spacings between zeros on GPU, normalized, against the exponential (Poisson) curve. Mean spacing 54.88 collisions. KS $D = 0.0358$ against Poisson and $D = 0.3108$ against GUE; fraction $s < 0.2$ is 0.1577 (Poisson 0.1813). Close to Poisson, not exactly Poisson; GUE rejected. The labels inside the figure are in Spanish; the data are the GPU run (version 3).}
 \end{figure}
+
+
+\subsection{Reinforcement: block bootstrap and threshold sensitivity}
+
+The KS test is reproducible: \texttt{ks\_espaciamientos} in \texttt{src/gue.py} (scipy 1.11.4, closed-form Wigner CDF, verified against numerical integration to $< 1\mathrm{e}{-16}$) reproduces $D = 0.0344$ ($p = 1.7\times10^{-6}$) and $D = 0.2701$ exactly, on the same 5,906 spacings. The reinforcement below is computed on that 16-angle CPU ensemble (16 $\times$ 20,000 collisions); the numbers will be recomputed on the new GPU data of independent beams, so the method and the code are the deliverable here, not the final numbers.
+
+Rate and mean spacing with confidence intervals (320,000 collisions): rate $18.51 \pm 0.24$ per 1,000, 95\% CI (18.03, 18.98); mean spacing $53.80 \pm 0.70$, 95\% CI (52.43, 55.17). Both intervals exclude the independent-samples theory (19.41 / 51.51): the $\sim$5\% deficit is real, not noise, and it is consistent with the weak modulus correlation $C_{|z|}(1) = +0.11$, which slightly suppresses local minima.
+
+Block bootstrap (blocks of 64 consecutive spacings, circular, resampled within each angle, 1,000 replicas, seed 12345): the block length is justified because the phasor correlation time is $\sim$1.5 collisions and the mean spacing $\sim$53 collisions, so one block spans $\sim$3,400 collisions --- thousands of correlation times. Lengths 32 and 128 give the same intervals.
+
+\begin{table}[htbp]
+\centering
+\caption{Block bootstrap (L = 64) on the 5,906 spacings.}
+\begin{tabular}{lcccc}
+\toprule
+Statistic & Measured & 95\% bootstrap CI & Poisson & GUE \\
+\midrule
+$D$ vs Poisson & 0.0344 & (0.0344, 0.0344) & 0 & 0.2701 \\
+Fraction $s < 0.2$ & 0.1653 & (0.1568, 0.1736) & 0.1813 & 0.009 \\
+Variance & 0.9957 & (0.9104, 1.0744) & 1.000 & 0.178 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Read honestly: the fraction $s < 0.2$ interval excludes the Poisson value 0.1813 --- the deficit of very small spacings is real, the same deviation the KS test sees (maximum at $s \approx 0.035$). The variance interval contains 1.000 and excludes 0.178 (GUE) by a huge margin. The $D$ interval is almost degenerate, (0.0344, 0.0344), and that must be explained, not hidden: the bootstrap resamples \textit{from} the data, so the resampled CDF stays glued to the empirical one and $D$ stays glued to the observed value. That interval only shows the deviation is not driven by a few points; it does \textit{not} calibrate the null. The correct calibration is the KS $p$-value ($1.7\times10^{-6}$) and a parametric calibration under the Poisson null (2,000 exponential samples of $N = 5{,}906$): 95th percentile of the null 0.0175 ($\approx 1.36/\sqrt{N} = 0.0177$), empirical $p$ of $D = 0.0344$ is 0.00000. The observed $D$ is $\sim$2$\times$ the 5\% critical value; the CDF resampling noise (95th percentile 0.0183) gives the same factor, 1.9$\times$.
+
+\textbf{Threshold sensitivity.} The zeros are redefined per threshold from the \textit{same} stored $z$ (same local-minimum rule, same dynamics); the spacings are renormalized by their mean at each threshold. The measured rate is 94--99\% of the theoretical rate $(1000/3)(1 - \exp(-24a^2))$ with $M = 8$ at all thresholds.
+
+\begin{table}[htbp]
+\centering
+\caption{Threshold sensitivity of the spacing test (same data, same dynamics; only the definition of a zero changes).}
+\begin{tabular}{lcccccc}
+\toprule
+$a$ & Zeros & $D$ Poisson & $p$ Poisson & $D$ GUE & Frac $s < 0.2$ & Var \\
+\midrule
+0.02 & 1,006 & 0.0234 & 0.639 & 0.3011 & 0.1667 & 1.0359 \\
+0.03 & 2,239 & 0.0190 & 0.393 & 0.2789 & 0.1705 & 1.0154 \\
+0.05 & 5,922 & 0.0344 & $1.7\times10^{-6}$ & 0.2701 & 0.1653 & 0.9957 \\
+0.08 & 14,313 & 0.0831 & $2.2\times10^{-86}$ & 0.2647 & 0.1394 & 0.8791 \\
+0.10 & 21,523 & 0.1217 & $5.0\times10^{-278}$ & 0.2617 & 0.0956 & 0.8157 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GUE is rejected at every threshold ($D_{\mathrm{gue}}$ 0.26--0.30): the GUE rejection does not depend on the threshold. Exact Poisson is not rejected at $a = 0.02$ and 0.03 --- but there the power is low (1,006 and 2,239 spacings; the 5\% critical value is 0.043 and 0.029, above $D$). At $a = 0.05$ it is rejected with a small deviation ($D = 0.0344$, a deficit of very small spacings); at $a = 0.08$ and 0.10 it is rejected with a larger one ($D = 0.083$ and 0.122, variance 0.88 and 0.82, fraction $s < 0.2$ falling to 0.14 and 0.096), because at high thresholds the zeros are dense (one every $\sim$15 collisions) and the 1--2 collision memory of $|z|$ dominates the shape. The working threshold stays $a = 0.05$: it is where there is statistical power (5,906 spacings) without entering the dense regime where the definition of the zero dominates the shape. The verdict stands, with the new nuance: the rejection of exact Poisson is weak ($D = 3.4\%$ in the CDF) and grows with the threshold, while the rejection of GUE is strong and threshold-independent.
 
 \section{Pythagoras 2D: independence in time and space}
 
@@ -158,27 +280,30 @@ An honest caveat: the scatter cloud is not circular even when there is nothing t
 
 \section{Pythagoras 3D: time, radius and phase}
 
-The test extends to three orthogonal legs: $\Delta k$ (time between zeros), $\Delta r = ||z_{i+1}| - |z_i||$ (difference of moduli, orthogonal to the angle) and $\Delta\theta = |\arg(z_{i+1}/z_i)|$ (angle between the phasors, in $[0, \pi]$). The three-dimensional hypotenuse is $D_3 = \sqrt{\Delta k^2 + \Delta r^2 + \Delta\theta^2}$, with each leg normalized by its mean.
+The test extends to three orthogonal legs: $\Delta k$ (time between zeros), $\Delta r = ||z_{i+1}| - |z_i||$ (difference of moduli, orthogonal to the angle) and $\Delta\theta = |\arg(z_{i+1}/z_i)|$ (angle between the phasors, in $[0, \pi]$). The three-dimensional hypotenuse is $D_3 = \sqrt{\Delta k^2 + \Delta r^2 + \Delta\theta^2}$, with each leg normalized by its mean. $D_3$, its CV and the shuffled control are derived quantities --- deterministic functions of the three legs --- and are reported in Appendix~A, not as independent evidence.
 
-Measured with $n = 20{,}000$ and 5,906 pairs: $D_3$ has mean 2.0071 and CV 0.4621, against $0.4615 \pm 0.0022$ for the shuffled control, a difference of $+0.24$ sigmas. The correlations are 0.0064 ($\Delta k$ against $\Delta r$), 0.0100 ($\Delta k$ against $\Delta\theta$) and $-0.0014$ ($\Delta r$ against $\Delta\theta$), all consistent with zero, and the conditional means stay flat at 1.00. With $n = 15{,}000$ and 4,437 pairs the result is the same: CV 0.4575 against $0.4581 \pm 0.0024$ for the control ($-0.25$ sigmas). Verdict: total independence in the three coordinates. There is no hidden memory in time, radius or phase. Poisson-like statistics hold in 3D, as in 2D.
+What the test can say that is not already in the GUE section is only whether the three coordinates are independent of each other --- and that is said by the three pairwise correlations, nothing else. The three marginals are consistency checks, not discoveries: each of their standard deviations follows from a law already established elsewhere. The means are 1 by construction (unfolding), not measurements.
 
 \begin{table}[htbp]
 \centering
-\caption{Hypotenuse $D_3$ measured against the shuffled control (30 independent permutations of the three legs).}
-\begin{tabular}{lccccc}
+\caption{Marginal standard deviations of the three legs (5,906 pairs) against their predictions.}
+\begin{tabular}{lccp{7.5cm}}
 \toprule
-$n$ & pairs & $D_3$ mean & CV measured & CV shuffled & difference \\
+Leg & Std measured & Predicted & Why \\
 \midrule
-15,000 & 4,437 & 2.0073 & 0.4575 & $0.4581 \pm 0.0022$ & $-0.25\,\sigma$ \\
-20,000 & 5,906 & 2.0071 & 0.4621 & $0.4615 \pm 0.0022$ & $+0.24\,\sigma$ \\
+$\Delta k$ & 0.9978 & 1 & exponential spacings: std = mean \\
+$\Delta r$ & 0.7472 & 0.7475 & Rayleigh law of $|z|$ with the local-minimum density $g(x) \propto f(x)(1 - F(x))^2$ on $[0, 0.05]$ (Monte Carlo; bracket 0.735--0.770) \\
+$\Delta\theta$ & 0.5785 & $1/\sqrt{3} = 0.5774$ & uniform on $[0, \pi]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+The three pairwise correlations, the only independent evidence (SE $= 1/\sqrt{N - 3} = 0.0130$, $N = 5{,}906$ pairs): $\Delta k$ against $\Delta r$, $+0.0064$ ($z = +0.49$); $\Delta k$ against $\Delta\theta$, $+0.0100$ ($z = +0.77$); $\Delta r$ against $\Delta\theta$, $-0.0014$ ($z = -0.11$). All are within 0.8 standard errors of zero, and $|r| < 0.06$ throughout. Verdict: total independence in the three coordinates. There is no hidden memory in time, radius or phase. Poisson-like statistics hold in 3D, as in 2D.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{pitagoras3d.png}
-\caption{Pythagoras 3D test, 5,906 pairs. Left: histogram of the hypotenuse $D_3$ measured against the shuffled one (CV 0.462 against 0.462). Right: conditional means of $\Delta r$ and $\Delta\theta$ per $\Delta k$ bin, flat at 1.00. Independence in the three coordinates.}
+\caption{Pythagoras 3D test, 5,906 pairs. Left: histogram of the hypotenuse $D_3$ measured against the shuffled one (CV 0.462 against 0.462). Right: conditional means of $\Delta r$ and $\Delta\theta$ per $\Delta k$ bin, flat at 1.00. This is the derived view (Appendix~A); the verdict rests on the marginal standard deviations and the three pairwise correlations in the text.}
 \end{figure}
 
 An honest caveat: $\Delta\theta$ is uniform noise by construction. The two phasors of a zero pair are almost zero ($|z| < 0.05$), so the angle between them is uniform in $[0, \pi]$: its measured standard deviation is 0.5785 and the uniform prediction is $1/\sqrt{3} = 0.5774$. The $\theta$ leg carries no information beyond uniformity; the test is still valid, but it should not be over-read.
@@ -210,11 +335,11 @@ Base angle & $|Z_{\mathrm{Nic}}|$ final & $1/\sqrt{n_e}$ & $|S_{0.5}|$ final \\
 
 \section{Discussion and honest limits}
 
-What is proven, with numbers: the detector distinguishes regular orbits ($\pi/4$, 0 scatterer hits) from chaotic ones ($F \to 0.5$, $R \to 0.5$, $\lambda \approx 0.75$ per collision). The zeta spiral with $\sigma = 0.5$ stays looping around a point instead of walking away, and its zeros are close to Poisson: spacing variance 0.9957, no level repulsion, no hidden memory in 2D ($D$ equal to the control at $-0.31$ sigmas) or in 3D ($+0.24$ sigmas). The burst effect, which at first looked like a seed signal, was identified as an artifact of the ensemble and corrected with block taming. The Nic\'omaco thermometer collapses like $1/\sqrt{n}$ in chaos and equals 1 in order with nonzero mean.
+What is proven, with numbers: the detector distinguishes regular orbits ($\pi/4$, 0 scatterer hits) from chaotic ones ($F \to 0.5$, $R \to 0.5$, $\lambda \approx 0.75$ per collision). The zeta spiral with $\sigma = 0.5$ stays looping around a point instead of walking away, and its zeros are close to Poisson: spacing variance 0.9957, no level repulsion, no hidden memory in 2D ($D$ equal to the control at $-0.31$ sigmas) or in 3D (the three pairwise correlations within 0.8 standard errors of zero). The burst effect, which at first looked like a seed signal, was identified as an artifact of the ensemble and corrected with block taming. The detector's verdicts agree with the independent reference criteria (Sinai, Young, Dahlqvist) in all three test cases, and the scatterer-hit rate matches the geometric prediction $2\pi r/(8 + 2\pi r)$ to better than 0.001. The Nic\'omaco thermometer collapses like $1/\sqrt{n}$ in chaos and equals 1 in order with nonzero mean.
 
-What is not proven, and must be said with the same clarity: this is a classical set of trajectories sharing a pool, not quantum mechanics; there is no quantum superposition here. The ``zeros'' are local minima of $|z(k)|$, not zeros of the Riemann zeta function, and $\sigma$ is a weight exponent chosen by hand. $R \approx 0.5$ is the algebraic identity of the pool plus a bounded pool, and the null model without a billiard gives the same $R$; the billiard contributes uniform angles and a steady rate of hits, nothing more. $Z_{\mathrm{Nic}}$ does not see the regular orbit $\pi/4$, because its phase mean is zero. And the supposed horizon $k = 2{,}040$ was not a horizon.
+What is not proven, and must be said with the same clarity: this is a classical set of trajectories sharing a pool, not quantum mechanics; there is no quantum superposition here. The ``zeros'' are local minima of $|z(k)|$, not zeros of the Riemann zeta function, and $\sigma$ is a weight exponent chosen by hand. $R \approx 0.5$ is the algebraic identity of the pool plus a bounded pool, and the null model without a billiard gives the same $R$; the billiard contributes uniform angles and a steady rate of hits, nothing more. $Z_{\mathrm{Nic}}$ does not see the regular orbit $\pi/4$, because its phase mean is zero. And the supposed horizon $k = 2{,}040$ was not a horizon. Two corrections from the formalization belong here as well. $F \to 1/2$ alone does not imply mixing: the regular orbit $\pi/4$ also gives $F = 0.5000$ exactly, so $F \to 1/2$ is a signature of mixing only once there are scatterer hits. And the ``MIXED'' verdict is in collision index, not in continuous time: in continuous time the velocity autocorrelation has a $\sim 1/t$ tail (infinite horizon), so the detector's mixing must not be read as exponential decay in time.
 
-The publishable result is the negative one. A classical billiard, discretized by collisions and measured with 5,906 spacings --- confirmed at large $N$ with 1.8 million spacings --- produces a sequence of local cancellations with no memory, and three independent tests (GUE, Pythagoras 2D, Pythagoras 3D) confirm it with the same numbers: the spacing test rules out GUE decisively while showing the distribution is close to, but not exactly, Poisson, and the two Pythagoras tests confirm independence in time, space, radius and phase. That chaos leaves no memory trace in the zeros of the spiral is a measured fact, not a lack of statistics: with almost six thousand spacings, a GUE-type repulsion would have shown up clearly.
+The publishable result is the negative one. A classical billiard, discretized by collisions and measured with 5,906 spacings --- confirmed at large $N$ with 3.6 million spacings --- produces a sequence of local cancellations with no memory, and three independent tests (GUE, Pythagoras 2D, Pythagoras 3D) confirm it with the same numbers: the spacing test rules out GUE decisively while showing the distribution is close to, but not exactly, Poisson, and the two Pythagoras tests confirm independence in time, space, radius and phase. That chaos leaves no memory trace in the zeros of the spiral is a measured fact, not a lack of statistics: with almost six thousand spacings, a GUE-type repulsion would have shown up clearly.
 
 \section{Reproducibility}
 
@@ -228,11 +353,37 @@ All the code, the sweep data and the figures are in the detector-billar-caotico 
 \item \texttt{python3 src/pitagoras3d.py} --- Pythagoras 3D: $\Delta k$, $\Delta r$, $\Delta\theta$ and the hypotenuse $D_3$.
 \item \texttt{python3 src/nicomaco.py} --- Nic\'omaco on phases: $Z_{\mathrm{Nic}}$ and $S_{\mathrm{Nic},\sigma}$.
 \item \texttt{python3 src/barrido.py} --- the seed sweep: 53 combinations.
+\item \texttt{python3 src/formalizacion.py} --- the formalization: definitions, references and the detector against the reference criteria.
 \end{itemize}
 
-The GPU timescale validation is the Kaggle notebook \texttt{kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb} (Tesla T4, 182~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions).
+{\sloppy
+The GPU timescale validation is the Kaggle notebook \url{kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb} (Tesla T4, 189~s, 1,000 independent beams $\times$ 8 trajectories $\times$ 200,000 collisions, seed 20261205). The executed run is saved as \url{kaggle/detector-tiempo-correlacion-espaciado-gpu-v3-ejecutado.ipynb} (13 cells, 8 code cells executed), and its full log as \texttt{kaggle/salida-v3-gpu.txt}. Kernel: \url{https://www.kaggle.com/code/dcpracmatic/detector-tiempo-correlacion-espaciado-gpu}, version 3.
+\par}
 
-The automated tests cover the detector (11/11), the spiral (11/11), Nic\'omaco (8/8) and Pythagoras 3D (3/3), and run with \texttt{python3 tests/test\_*.py}. The numbers in this article correspond to $M = 8$ trajectories, $\delta = 10^{-8}$, $\sigma = 0.5$, scatterer radius 0.35, base angle 0.4321 and $n = 20{,}000$ collisions, except where another value is stated.
+The automated tests cover the detector (11/11), the spiral (11/11), Nic\'omaco (8/8), Pythagoras 3D (4/4), the simulator (16/16), GUE (10/10) and the formalization (14/14) --- 74/74 in total --- and run with \texttt{python3 tests/test\_*.py}. The numbers in this article correspond to $M = 8$ trajectories, $\delta = 10^{-8}$, $\sigma = 0.5$, scatterer radius 0.35, base angle 0.4321 and $n = 20{,}000$ collisions, except where another value is stated.
+
+Seeds and verifiable data. The 16-angle ensemble uses \texttt{ANGULOS} in \texttt{src/gue.py}, generated with \texttt{numpy.random.default\_rng(12345)}. The GPU run (version 3) uses seed 20261205: base angles uniform in $[0, 2\pi)$ and starting positions uniform in $[-0.9, 0.9]^2$ outside the scatterer ($|p| > 0.40$), so the 1,000 beams are truly independent. The code and data are in the repository at GitHub commit 755eb84d (2026-12-05). How each main number is reproduced: $F$ and $R$ from \texttt{src/detector.py}; the spiral and its zeros from \texttt{src/espiral.py}; the GUE test, bootstrap and threshold sensitivity from \texttt{src/gue.py} and \texttt{tests/test\_gue.py}; Pythagoras 3D from \texttt{src/pitagoras3d.py}; the formalization tables from \texttt{src/formalizacion.py}; the GPU timescales from the Kaggle notebook version 3 and \texttt{kaggle/salida-v3-gpu.txt}; the independence audit of the measurements from \texttt{MEDICIONES.md}.
+
+
+\appendix
+\section{Derived quantities: the Pythagoras 3D hypotenuse}
+
+The hypotenuse $D_3 = \sqrt{\Delta k^2 + \Delta r^2 + \Delta\theta^2}$ is a deterministic function of the three legs. Its mean, its standard deviation and its CV $= \mathrm{std}/\mathrm{mean}$ are functionals of the joint law of $(\Delta k, \Delta r, \Delta\theta)$; under independence, the law of $D_3$ is fixed by the three marginals. The shuffled control permutes the legs independently and compares the CV: it is another statistic of the same contrast (the null hypothesis is the same as for the correlations --- independence), so it adds robustness as a global check, not an independent measurement. The conditional means $E[\Delta r|\Delta k \mathrm{\ in\ bin}]$ and $E[\Delta\theta|\Delta k \mathrm{\ in\ bin}]$ are the same claim as $\mathrm{corr} = 0$ seen by bins. None of this is independent evidence; it is reported here so the reader can check it, and the verdict in Section 8 does not rest on it.
+
+\begin{table}[htbp]
+\centering
+\caption{Hypotenuse $D_3$ measured against the shuffled control (30 independent permutations of the three legs).}
+\begin{tabular}{lccccc}
+\toprule
+$n$ & pairs & $D_3$ mean & CV measured & CV shuffled & difference \\
+\midrule
+15,000 & 4,437 & 2.0073 & 0.4575 & $0.4581 \pm 0.0022$ & $-0.25\,\sigma$ \\
+20,000 & 5,906 & 2.0071 & 0.4621 & $0.4615 \pm 0.0022$ & $+0.24\,\sigma$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shuffled control: 30 independent permutations of the three legs. The conditional means stay flat at 1.00, and the histogram of $D_3$ matches the shuffled one bin by bin (Figure 4).
 
 \bibliographystyle{plain}
 \bibliography{references}

@@ -6,6 +6,12 @@ M.~V. Berry.
 \newblock {\em Proceedings of the Royal Society of London A}, 400:229--251,
   1985.
 
+\bibitem{dahlqvist1996}
+P.~Dahlqvist.
+\newblock The lyapunov exponent in the sinai billiard in the small scatterer
+  limit.
+\newblock {\em arXiv:chao-dyn/9601007}, 1996.
+
 \bibitem{dyson1962}
 F.~J. Dyson.
 \newblock Statistical theory of the energy levels of complex systems.
@@ -31,5 +37,10 @@ H.~L. Montgomery.
 Ya.~G. Sinai.
 \newblock Dynamical systems with elastic reflections.
 \newblock {\em Russian Mathematical Surveys}, 25(2):137--189, 1970.
+
+\bibitem{young1998}
+L.-S. Young.
+\newblock Statistical properties of dynamical systems with some hyperbolicity.
+\newblock {\em Annals of Mathematics (2)}, 147(3):585--650, 1998.
 
 \end{thebibliography}

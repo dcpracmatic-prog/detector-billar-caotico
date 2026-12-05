@@ -127,7 +127,7 @@ La domesticada no crece: $|S_{\text{dom}}|_{\text{máx}} =$
 1.49, 1.57, 1.78, 1.60, 1.22, 1.07 en $M=1, 2, 4, 8, 16, 32$.
 El detector corregido no depende de $M$.
 
-### La prueba de fuego (GUE): sale Poisson, no GUE
+### La prueba de fuego (GUE): Poisson-like, no GUE
 
 Los espacios entre los 5,922 ceros de los 16 ángulos
 (normalizados por su media, unfolding) dan varianza
@@ -137,15 +137,19 @@ fracción $s>2$ de **0.1256** (GUE 0.026, Poisson 0.135).
 El histograma sigue a Poisson en todos los bines
 (`gue.png`, `python3 src/gue.py`).
 
-Veredicto honesto: **no hay GUE**. Los ceros son un proceso
-de Poisson, sin repulsión de nivel. Tiene sentido: el tiempo
-de correlación del fasor ($\sim 20$ choques) es mucho menor
-que el espaciamiento medio entre ceros ($\sim 53$), así que
-los ceros no se "ven" entre sí y los espacios no tienen
-memoria. Los ceros de Riemann tienen GUE por estructura
-espectral profunda; los mínimos de nuestro fasor clásico, no.
+Veredicto honesto: **no hay GUE**. Los ceros son Poisson-like,
+no exactamente Poisson: KS contra Poisson D=0.0344 (p=1.7e-06)
+en 5,906 espacios, confirmado en GPU v3 (D=0.0358, 3,641,807
+espacios); GUE rechazado de forma aplastante (D=0.2701 en CPU,
+0.3108 en GPU). Tiene sentido: el tiempo de correlación del
+fasor (~1.5 choques) es mucho menor que el espaciamiento medio
+entre ceros (~53), así que los ceros no se "ven" entre sí y los
+espacios no tienen memoria. (El ~20 que aparecía antes es el
+tiempo de decoherencia del haz, no el tiempo de correlación.)
+Los ceros de Riemann tienen GUE por estructura espectral
+profunda; los mínimos de nuestro fasor clásico, no.
 El resultado publicable aquí es el negativo, medido con
-5,906 espacios: el billar clásico da Poisson, no GUE.
+5,906 espacios: el billar clásico da Poisson-like, no GUE.
 
 ### Pitágoras para detectar memoria
 
@@ -468,14 +472,19 @@ detector-billar-caotico/
   requirements.txt
   app/index.html      # aplicación web, sin dependencias
   LICENSE             # MIT
-  articulo-arxiv.pdf  # artículo completo para arXiv, EN INGLÉS (13 páginas, 7 figuras)
+  articulo-arxiv.pdf  # artículo completo para arXiv, EN INGLÉS (19 páginas, 7 figuras)
+  MEDICIONES.md       # auditoría: conjunto independiente de 12 mediciones
+  FORMALIZACION.md    # definiciones, referencias y detector contra criterios
+  gue_refuerzo.md     # refuerzo GUE: bootstrap por bloques, sensibilidad al umbral
   .src-arxiv/index.html  # fuente editable del artículo
   arxiv-submission.zip  # envío a arXiv: .tex + .bbl + .bib + 7 figuras
-  arxiv/            # fuente LaTeX (.tex, .bib, .bbl) y PDF compilado (11 páginas)
+  arxiv/            # fuente LaTeX (.tex, .bib, .bbl) y PDF compilado (16 páginas)
   arxiv/articulo-arxiv-es.pdf  # versión anterior del artículo, en español (guardada)
-  kaggle/           # notebook GPU de la validación de escalas (T4, 3,628,038 ceros)
+  kaggle/           # notebook GPU de la validación de escalas (T4, 3,642,807 ceros)
+  kaggle/salida-v3-gpu.txt  # log completo de la corrida GPU v3 (189 s, semilla 20261205)
+  kaggle/detector-tiempo-correlacion-espaciado-gpu-v3-ejecutado.ipynb  # notebook EJECUTADO v3 (13 celdas, registro histórico)
   correlacion.png   # Figura 6 (GPU): C_z(tau), cae a 1/e en el lag 1
-  histograma-espaciados.png  # Figura 7 (GPU): histograma de 3,627,038 espaciados vs exp(-s)
+  histograma-espaciados.png  # Figura 7 (GPU): histograma de 3,641,807 espaciados vs exp(-s)
   informe-efecto-rafaga-pitagoras.pdf  # el documento: el engaño de la ráfaga y Pitágoras
   .src/index.html     # fuente editable del informe
   espiral.png         # la espiral S_sigma y |z(k)| con ceros
@@ -500,4 +509,7 @@ detector-billar-caotico/
   tests/test_espiral.py
   tests/test_nicomaco.py
   tests/test_pitagoras3d.py
+  tests/test_simulador.py    # los 4 bugs de paso y su verificación (16 pruebas)
+  tests/test_gue.py          # KS reproducible, bootstrap, sensibilidad (10 pruebas)
+  tests/test_formalizacion.py  # definiciones, referencias, detector vs criterios (14 pruebas)
 ```
