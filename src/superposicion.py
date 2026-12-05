@@ -35,6 +35,7 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
     pool = []
     emitidos = 0
     cancelaciones = 0
+    fases = []  # fases de los vectores emitidos, en orden (Nicómaco)
     coh = np.zeros(n)
     rk = np.zeros(n)
     pool_tam = np.zeros(n, dtype=int)
@@ -55,6 +56,7 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
                     prox[j] += math.pi
                     v = vel[j] / np.linalg.norm(vel[j])
                     emitidos += 1
+                    fases.append(float(math.atan2(v[1], v[0])))
                     mejor = None
                     mejor_dot = 0.0
                     for i, w in enumerate(pool):
@@ -92,7 +94,7 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
         # la media de |C| para fases aleatorias es menor, 0.3166 en M=8.
         coh_azar_rms=1.0 / math.sqrt(m),
         k_decoherencia=k_decoherencia,
-        coh=coh, Rk=rk,
+        coh=coh, Rk=rk, fases=np.array(fases),
     )
 
 

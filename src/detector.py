@@ -46,6 +46,7 @@ import sys
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from superposicion import correr_superposicion, correr_nulo
+from nicomaco import z_nic
 
 
 def veredicto(r):
@@ -84,6 +85,12 @@ def main():
           f"media {r['coh_media']:.4f}, RMS {r['coh_rms']:.4f}, "
           f"RMS de azar 1/sqrt(M) = {r['coh_azar_rms']:.4f}, "
           f"primer k con C<0.5: {r['k_decoherencia']}")
+    if r["emitidos"]:
+        z, _ = z_nic(r["fases"])
+        print(f"Termómetro de Nicómaco |Z_Nic| = {abs(z):.4f} "
+              f"(~0 en caos mezclado, ~1 en orden con media no nula; "
+              f"ojo: la órbita regular de pi/4 también da 0, porque "
+              f"sus 4 fases suman exactamente 0)")
     if a.m > 1:
         print("La fase se pierde por el caos; R se queda en 0.5. "
               "Esa es la coherencia que dibuja la mínima acción.")

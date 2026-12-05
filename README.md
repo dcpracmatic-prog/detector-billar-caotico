@@ -179,6 +179,75 @@ std 0.47). La nube es alargada en X por construcción. Lo que
 decide no es la forma visual, son los números: correlación
 $\sim 0$ y $D$ igual que el control remezclado.
 
+## Nicómaco aplicado a la suma de fases
+
+La identidad de Nicómaco, $n^3 = \sum_{j=1}^{n} (n^2 - n + 2j - 1)$,
+es el mismo peso que ya usa $F$ (Galperin), pero aquí pesa
+fases, no energías (`src/nicomaco.py`, `nicomaco.png`).
+
+Dos formas, que resultan ser la misma medición:
+
+- $Z_{\text{Nic}}(n) = \frac{1}{n^3} \sum_{j=1}^{n} e^{i\phi_j}
+  (n^2 - n + 2j - 1)$: los pesos suman exactamente $n^3$, así
+  que $|Z_{\text{Nic}}| \le 1$ siempre. Todos los choques pesan
+  casi igual ($\sim 1/n$) con una rampa lineal leve hacia los
+  últimos. Es el peso temporal inverso de $S_\sigma$: en
+  $S_{0.5}$ el peso $j^{-0.5}$ ancla la suma al arranque y va
+  apagando el presente; aquí todos pesan parecido.
+- $S_{\text{Nic},0.5}(n) = \sum_{j=1}^{n} e^{i\phi_j}
+  (n^2 - n + 2j - 1)^{-0.5}$: cada término pesa $\sim 1/n$.
+
+Medido, M=8, n=20,000 choques, ~11,000 emisiones:
+
+| ángulo | $\|Z_{\text{Nic}}\|$ final | $1/\sqrt{n_e}$ | $\|S_{0.5}\|$ final |
+|---|---|---|---|
+| 0.4321 | 0.0028 | 0.0095 | 4.81 |
+| 1.1234 | 0.0047 | 0.0095 | 6.10 |
+| 1.5598 | 0.0071 | 0.0096 | 3.26 |
+| 2.0911 | 0.0038 | 0.0095 | 3.74 |
+
+El colapso es real: $\|Z_{\text{Nic}}\|$ cae de 0.02–0.12 (100
+emisiones) a 0.003–0.007 (11,000 emisiones), siguiendo
+$1/\sqrt{n}$ dentro de un factor ~3 en cada punto, mientras
+$\|S_{0.5}\|$ se queda en 3–6 todo el tiempo. La pendiente
+log-log es ruidosa ($-0.25$ a $-0.74$ según el ángulo): el
+$1/\sqrt{n}$ se confirma en magnitud, no como pendiente limpia
+en una sola corrida.
+
+Tres matices honestos, medidos:
+
+1. **$Z_{\text{Nic}}$ es casi el promedio simple.**
+   $\|Z_{\text{Nic}} - Z_{\text{simple}}\| = 0.00000$ a 5
+   decimales en los 4 ángulos. La rampa de Nicómaco no añade
+   nada medible sobre promediar sin más. La inversión de
+   memoria es real en dirección (todos pesan igual, contra el
+   anclaje al arranque de $S_{0.5}$), pero el peso exacto de
+   Nicómaco no cambia el número.
+2. **$S_{\text{Nic},0.5}$ coincide con $Z_{\text{Nic}}$.**
+   En caos: 0.0028 = 0.0028, 0.0047 = 0.0047, en los 4 ángulos
+   y en los controles. En caos colapsa como $1/\sqrt{n}$, **no**
+   se queda en O(1): el O(1) es solo el techo coherente, que
+   se alcanza cuando las fases están alineadas (control de
+   fase constante: $\|S_{\text{Nic},0.5}\| = 1.0000$ exacto).
+   Las dos formas son el mismo detector.
+3. **La órbita regular $\pi/4$ también da 0.**
+   Con la fase de la velocidad en cada choque,
+   $\|Z_{\text{Nic}}\| = 0.0000$ exacto desde n=500, porque sus
+   4 fases (45°, 135°, 225°, 315°) suman exactamente 0.
+   $Z_{\text{Nic}}$ mide la media del fasor, no el caos en sí:
+   distingue caos de orden con media no nula, no de orden con
+   media cero.
+
+Controles sintéticos (11,070 fases): fase constante
+$\|Z_{\text{Nic}}\| = 1.0000$ exacto; fase sesgada en
+$[-0.3, 0.3]$, $\|Z_{\text{Nic}}\| = 0.9848$ ($=\sin 0.3 / 0.3$);
+fase al azar, $\|Z_{\text{Nic}}\| = 0.0086$ frente a
+$1/\sqrt{n} = 0.0095$.
+
+Como detector práctico, el CLI ya reporta $\|Z_{\text{Nic}}\|$
+junto a F y R: $\sim 0$ en caos mezclado, $\sim 1$ en orden con
+media no nula, con la advertencia de $\pi/4$ escrita al lado.
+
 Límites honestos: es una analogía de diagnóstico, no una
 afirmación sobre la hipótesis de Riemann. Nuestros "ceros" son
 mínimos de $|z(k)|$, no ceros de $\zeta$. $\sigma$ es un
@@ -354,14 +423,17 @@ detector-billar-caotico/
   fig_scatter.png     # figura 1 del informe: scatter Δk vs Δz
   fig_barras.png      # figura 2 del informe: medias condicionales
   fig_histograma.png  # figura 3 del informe: D medida vs remezclada
+  nicomaco.png        # Z_Nic colapsa como 1/sqrt(n), S_0.5 no
   barrido.csv         # 53 combinaciones del barrido de semillas
   src/sinai.py        # núcleo: paso, F, R, pool pi
   src/superposicion.py  # M trayectorias, pool compartido, C_fase y R(k)
   src/espiral.py      # la espiral zeta: S_sigma, ceros, espiral domesticada
   src/gue.py          # prueba de fuego: espacios entre ceros vs GUE
   src/pitagoras.py    # Pitágoras: Δk vs Δz, hipotenusa D vs control
+  src/nicomaco.py     # Nicómaco sobre fases: Z_Nic, S_Nic,sigma
   src/barrido.py      # barrido de semillas: ángulos x radios x inicios
-  src/detector.py     # CLI + veredicto
+  src/detector.py     # CLI + veredicto (ahora también reporta |Z_Nic|)
   tests/test_detector.py
   tests/test_espiral.py
+  tests/test_nicomaco.py
 ```
