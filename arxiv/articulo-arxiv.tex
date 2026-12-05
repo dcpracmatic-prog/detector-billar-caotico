@@ -130,6 +130,18 @@ $k_{\mathrm{decoherence}}$ ($\ln(1/\delta)/\lambda$) & 24.6 & median 21 \\
 
 The remaining numbers agree as well: median spacing 39.0 collisions, mean decoherence 22.8, quartiles $Q_{25} = 20$, $Q_{75} = 25$, and measured-to-theory rate ratio 0.934. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{correlacion.png}
+\caption{Phasor autocorrelation $C_z(\tau)$ on GPU (Tesla T4, 1,000 beams of 8 trajectories, 200,000 collisions each). $C_z(1) = -0.3330$; the first lag below $1/e$ is 1: the phasor forgets its direction in one collision.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{histograma-espaciados.png}
+\caption{Histogram of the $N = 3{,}627{,}038$ spacings between zeros on GPU, normalized, against the exponential (Poisson) curve. Mean spacing 55.10 collisions. KS $D = 0.0356$ against Poisson and $D = 0.3092$ against GUE; fraction $s < 0.2$ is 0.1705 (Poisson 0.1813). Close to Poisson, not exactly Poisson; GUE rejected. The labels inside the figure are in Spanish; the data are the GPU run.}
+\end{figure}
+
 \section{Pythagoras 2D: independence in time and space}
 
 That the time spacings look Poisson-like does not rule out a hidden spatial correlation between zeros. The Pythagoras test looks for it directly. For each pair of consecutive zeros two legs are taken: $\Delta k$, the time between zeros, and $\Delta z = |z_{i+1} - z_i|$, the distance in the complex plane between the two phasors. Each leg is normalized by its mean, so both are $\approx 1$ on average and share the same scale. The hypotenuse is $D = \sqrt{\Delta k^2 + \Delta z^2}$. If the system were GUE, with memory, the zeros would repel: when $\Delta k$ is very small, $\Delta z$ would grow to compensate and the hypotenuse would stay more constant. If it is Poisson, the legs are independent and $D$ is as wide as the shuffled control.

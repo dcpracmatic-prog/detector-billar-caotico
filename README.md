@@ -468,10 +468,14 @@ detector-billar-caotico/
   requirements.txt
   app/index.html      # aplicación web, sin dependencias
   LICENSE             # MIT
-  articulo-arxiv.pdf  # artículo completo para arXiv (11 páginas)
+  articulo-arxiv.pdf  # artículo completo para arXiv, EN INGLÉS (13 páginas, 7 figuras)
   .src-arxiv/index.html  # fuente editable del artículo
-  arxiv-submission.zip  # envío a arXiv: .tex + .bbl + .bib + 5 figuras
-  arxiv/            # fuente LaTeX (.tex, .bib, .bbl) y PDF compilado
+  arxiv-submission.zip  # envío a arXiv: .tex + .bbl + .bib + 7 figuras
+  arxiv/            # fuente LaTeX (.tex, .bib, .bbl) y PDF compilado (11 páginas)
+  arxiv/articulo-arxiv-es.pdf  # versión anterior del artículo, en español (guardada)
+  kaggle/           # notebook GPU de la validación de escalas (T4, 3,628,038 ceros)
+  correlacion.png   # Figura 6 (GPU): C_z(tau), cae a 1/e en el lag 1
+  histograma-espaciados.png  # Figura 7 (GPU): histograma de 3,627,038 espaciados vs exp(-s)
   informe-efecto-rafaga-pitagoras.pdf  # el documento: el engaño de la ráfaga y Pitágoras
   .src/index.html     # fuente editable del informe
   espiral.png         # la espiral S_sigma y |z(k)| con ceros
