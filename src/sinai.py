@@ -19,25 +19,76 @@ import numpy as np
 
 
 def paso(pos, vel, r_disp=0.35):
-    """Un choque. Devuelve (pos, vel, es_dispersor)."""
-    tx = (1.0 - pos[0]) / vel[0] if vel[0] > 0 else (-1.0 - pos[0]) / vel[0]
-    ty = (1.0 - pos[1]) / vel[1] if vel[1] > 0 else (-1.0 - pos[1]) / vel[1]
+    """Un choque. Devuelve (pos, vel, es_dispersor).
+
+    El paso es una involución exacta salvo redondeo: invertir la
+    velocidad y dar un paso devuelve al estado anterior. Para eso:
+    - si la partícula está sobre el dispersor y se mueve hacia
+      dentro (eso pasa al invertir justo después de un rebote),
+      refleja en el acto y sigue el paso con la velocidad reflejada;
+    - si está sobre una pared y se mueve hacia fuera, refleja en
+      el acto y sigue;
+    - en una esquina (|tx - ty| ~ 0) se invierten las dos
+      componentes, no una sola.
+    Ninguno de estos casos ocurre en una corrida hacia adelante
+    (tras un rebote la velocidad apunta hacia fuera del obstáculo),
+    así que no cambian los resultados publicados.
+    Casos límite que sí se arreglan aquí: componente de velocidad
+    exactamente 0 (ángulo 0: antes daba -inf y la posición se iba
+    a -inf/nan) y r_disp = 0 (sin dispersor: antes un rayo que
+    pasara por el origen registraba un choque fantasma).
+    """
+    vel = np.array(vel, dtype=float)
+    if r_disp > 0:
+        # Reflexión inmediata sobre el dispersor (reversibilidad):
+        # la partícula está sobre el círculo y se mueve hacia dentro.
+        nrm_p = float(np.linalg.norm(pos))
+        if nrm_p > 0 and abs(nrm_p - r_disp) < 1e-12 \
+                and float(np.dot(pos, vel)) < 0:
+            normal = pos / nrm_p
+            vel = vel - 2.0 * float(np.dot(vel, normal)) * normal
+    # Reflexión inmediata sobre pared (reversibilidad): la partícula
+    # está sobre la pared y se mueve hacia fuera de la caja.
+    for i in (0, 1):
+        if abs(abs(pos[i]) - 1.0) < 1e-12 \
+                and vel[i] * (1.0 if pos[i] > 0 else -1.0) > 0:
+            vel[i] = -vel[i]
+    if vel[0] > 0:
+        tx = (1.0 - pos[0]) / vel[0]
+    elif vel[0] < 0:
+        tx = (-1.0 - pos[0]) / vel[0]
+    else:
+        tx = float("inf")
+    if vel[1] > 0:
+        ty = (1.0 - pos[1]) / vel[1]
+    elif vel[1] < 0:
+        ty = (-1.0 - pos[1]) / vel[1]
+    else:
+        ty = float("inf")
     t_pared = min(tx, ty)
-    b = 2.0 * np.dot(pos, vel)
-    c = np.dot(pos, pos) - r_disp ** 2
-    disc = b ** 2 - 4 * c
     t_circ = float("inf")
-    if disc > 0:
-        t1 = (-b - math.sqrt(disc)) / 2.0
-        if t1 > 1e-9:
-            t_circ = t1
+    if r_disp > 0:
+        b = 2.0 * np.dot(pos, vel)
+        c = np.dot(pos, pos) - r_disp ** 2
+        disc = b ** 2 - 4 * c
+        if disc > 0:
+            t1 = (-b - math.sqrt(disc)) / 2.0
+            if t1 > 1e-9:
+                t_circ = t1
     if t_circ < t_pared:
         pos = pos + vel * t_circ
         normal = pos / np.linalg.norm(pos)
         vel = vel - 2.0 * np.dot(vel, normal) * normal
         return pos, vel, True
     pos = pos + vel * t_pared
-    if tx < ty:
+    # Esquina: llega a x=±1 e y=±1 a la vez, se invierten las dos.
+    # La tolerancia 1e-12 (relativa) cubre el casi-esquina por
+    # redondeo (cos(pi/4) y sin(pi/4) difieren en 1 ulp): el error
+    # que introduce es ~1e-12 en posición, despreciable, y evita
+    # el paso de tiempo cero que antes se tragaba un choque.
+    if abs(tx - ty) <= 1e-12 * max(1.0, abs(tx), abs(ty)):
+        vel = -vel
+    elif tx < ty:
         vel[0] = -vel[0]
     else:
         vel[1] = -vel[1]

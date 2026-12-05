@@ -33,10 +33,12 @@ def test_superposicion_compartida():
 
 
 def test_identidad_del_pool_no_ley_milagrosa():
-    """R = 1/2 - pool/(2*emitidos), exacta. R~0.5 equivale a
-    pool << emitidos; lo no trivial es que el pool se quede acotado."""
+    """R = 1/2 - pool/(2*emitidos), exacta, calculada desde los
+    conteos (antes R_identidad era la misma cantidad con otro
+    nombre). R~0.5 equivale a pool << emitidos; lo no trivial es
+    que el pool se quede acotado."""
     s = correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-8)
-    assert abs(s["R"] - s["R_identidad"]) < 1e-15
+    assert abs(s["R"] - (0.5 - s["pool_final"] / (2.0 * s["emitidos"]))) < 1e-15
     assert s["pool_final"] <= 11
     assert s["pool_media"] < 5.0
     assert s["pool_final"] / s["emitidos"] < 0.001

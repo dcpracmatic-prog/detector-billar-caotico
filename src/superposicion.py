@@ -80,8 +80,9 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
         emitidos=emitidos, cancelaciones=cancelaciones,
         pool_final=len(pool), R=r,
         # Identidad del pool, siempre exacta: R = 1/2 - pool/(2*emitidos).
-        # R cerca de 0.5 equivale a pool_final << emitidos.
-        R_identidad=0.5 - len(pool) / (2.0 * emitidos) if emitidos else 0.0,
+        # No es una variable aparte (antes se calculaba dos veces con
+        # dos nombres, R y R_identidad): R cerca de 0.5 equivale a
+        # pool_final << emitidos.
         pool_max=int(pool_tam.max()),
         pool_media=float(np.mean(pool_tam)),
         F_media=float(np.mean(f_sum) / n ** 3),

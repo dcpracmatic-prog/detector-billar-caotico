@@ -78,7 +78,8 @@ def main():
           f"({r['cancelaciones']}/{r['emitidos']}, pool final {r['pool_final']}, "
           f"pool media {r['pool_media']:.2f}, pool máx {r['pool_max']})")
     print(f"Identidad del pool: R = 1/2 - pool/(2*emitidos) = "
-          f"{r['R_identidad']:.6f}")
+          f"{0.5 - r['pool_final'] / (2.0 * r['emitidos']):.6f}"
+          if r["emitidos"] else "Identidad del pool: sin emisiones.")
     print(f"Modelo nulo (vectores aleatorios, sin billar): "
           f"R = {nulo['R']:.6f}  (pool final {nulo['pool_final']})")
     print(f"Coherencia de fase: inicial {r['coh_inicial']:.4f}, "
