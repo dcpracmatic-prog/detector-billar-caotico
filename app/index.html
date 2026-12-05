@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de caos y mezcla — Billar de Sinaí</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 16px; background: #fff; color: #222; }
+  h1 { font-size: 1.4em; } h2 { font-size: 1.1em; margin-top: 24px; }
+  canvas { border: 1px solid #333; width: 100%; max-width: 560px; display: block; background: #fff; }
+  label { display: block; margin: 8px 0; } input[type=range] { width: 100%; }
+  button { padding: 10px 18px; font-size: 1em; margin: 8px 8px 8px 0; }
+  .num { font-variant-numeric: tabular-nums; }
+  #veredicto { font-weight: bold; padding: 10px; background: #eef6ee; border-left: 4px solid #27ae60; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card { flex: 1; min-width: 200px; border: 1px solid #ccc; padding: 10px; }
+  .card b { font-size: 1.3em; }
+</style>
+</head>
+<body>
+<h1>Detector de caos y mezcla — Billar de Sinaí</h1>
+<p>Una partícula rebota en una caja con un círculo en el centro. Todo se cuenta por choques, sin tiempo. Möbius es el círculo: cada cruce de su costura cambia de lado, interno y luego externo. Cada <i>π</i> choques con el círculo entra un vector dentro, y si hay uno opuesto se cancelan los dos.</p>
+<p><b>Ipso facto, en superposición correlacionada:</b> corren 8 trayectorias casi iguales a la vez y comparten el mismo pool. Un vector de cualquiera puede cancelarse con uno de otra. Nadie le pone 0.5 como objetivo: R sale solo en 0.5. La gráfica de abajo dibuja la coherencia en el mismo algoritmo: la coherencia de fase cae por el caos, R se queda en 0.5.</p>
+
+<label>Ángulo inicial: <span id="angVal" class="num">0.4321</span> rad
+  <input type="range" id="angulo" min="0" max="6.283" step="0.0001" value="0.4321">
+</label>
+<label>Radio del círculo: <span id="rVal" class="num">0.35</span>
+  <input type="range" id="radio" min="0.15" max="0.45" step="0.01" value="0.35">
+</label>
+<label>Choques: <span id="nVal" class="num">20000</span>
+  <input type="range" id="n" min="1000" max="50000" step="1000" value="20000">
+</label>
+<button id="correr">Correr</button>
+
+<div id="veredicto">Pulsa Correr.</div>
+<div class="row">
+  <div class="card">F media<br><b id="F" class="num">—</b><br><span id="Fd">distancia a 0.5: —</span></div>
+  <div class="card">R = cancelaciones / emitidos<br><b id="R" class="num">—</b><br><span id="Rd">—</span></div>
+  <div class="card">Coherencia de fase<br><b id="Coh" class="num">—</b><br><span id="Cohd">—</span></div>
+</div>
+
+<h2>Coherencia dibujada por la mínima acción</h2>
+<canvas id="graf" width="560" height="260"></canvas>
+<p>Verde: R(k), la coherencia del canal. Azul: C_fase(k), la coherencia de las velocidades. La verde se queda en 0.5 aunque la azul caiga.</p>
+
+<h2>La espiral zeta</h2>
+<canvas id="esp" width="560" height="360"></canvas>
+<p>La espiral domesticada S<sub>σ</sub> con σ = 0.5 en el plano complejo, como la del vídeo, con la ráfaga quitada (promedio por bloque de 8 emisiones). El punto rojo es el origen, el verde es el final. Con σ = 0.5 se queda dando vueltas; con σ = 0 se va caminando.</p>
+<canvas id="ceros" width="560" height="260"></canvas>
+<p>|z(k)| contra k, con los ceros en rojo. <span id="cerosTxt">—</span></p>
+
+<h2>Trayectoria (primeros 300 choques, trayectoria 1 de 8)</h2>
+<canvas id="cv" width="560" height="560"></canvas>
+<p>El punto azul es lado interno, el naranja es lado externo. La línea roja punteada es la costura. Las flechas verdes dentro del círculo son los vectores internos vivos del pool compartido.</p>
+
+<script>
+function paso(pos, vel, r) {
+  const tx = vel[0] > 0 ? (1 - pos[0]) / vel[0] : (-1 - pos[0]) / vel[0];
+  const ty = vel[1] > 0 ? (1 - pos[1]) / vel[1] : (-1 - pos[1]) / vel[1];
+  const tPared = Math.min(tx, ty);
+  const b = 2 * (pos[0]*vel[0] + pos[1]*vel[1]);
+  const c = pos[0]*pos[0] + pos[1]*pos[1] - r*r;
+  const disc = b*b - 4*c;
+  let tCirc = Infinity;
+  if (disc > 0) {
+    const t1 = (-b - Math.sqrt(disc)) / 2;
+    if (t1 > 1e-9) tCirc = t1;
+  }
+  if (tCirc < tPared) {
+    pos = [pos[0] + vel[0]*tCirc, pos[1] + vel[1]*tCirc];
+    const nrm = Math.hypot(pos[0], pos[1]);
+    const nx = pos[0]/nrm, ny = pos[1]/nrm;
+    const d = vel[0]*nx + vel[1]*ny;
+    vel = [vel[0] - 2*d*nx, vel[1] - 2*d*ny];
+    return [pos, vel, true];
+  }
+  pos = [pos[0] + vel[0]*tPared, pos[1] + vel[1]*tPared];
+  if (tx < ty) vel = [-vel[0], vel[1]]; else vel = [vel[0], -vel[1]];
+  return [pos, vel, false];
+}
+const M = 8, DELTA = 1e-8;
+function correr(n, angulo, r) {
+  const pos = [], vel = [], cont = [], prox = [];
+  for (let j = 0; j < M; j++) {
+    pos.push([-0.7, 0.2]);
+    const a = angulo + j*DELTA;
+    vel.push([Math.cos(a), Math.sin(a)]);
+    cont.push(0); prox.push(Math.PI);
+  }
+  let emitidos = 0, cancelaciones = 0, pool = [], disp = 0, fSum = 0;
+  const coh = [], rk = [], tray = [[...pos[0]]], lado = [];
+  const z = [], sSig = [], sDom = [];
+  let sx = 0, sy = 0, dx = 0, dy = 0, tBloques = 0, bloque = [];
+  let cruces = 0, phiPrev = Math.atan2(pos[0][1], pos[0][0]);
+  for (let k = 0; k < n; k++) {
+    const w = n*n - n + 2*(k+1) - 1; // peso de Galperin, igual que en Python
+    let mx = 0, my = 0;
+    for (let j = 0; j < M; j++) {
+      let res = paso(pos[j], vel[j], r);
+      pos[j] = res[0]; vel[j] = res[1];
+      const d = res[2];
+      mx += vel[j][0]; my += vel[j][1];
+      fSum += w*vel[j][0]*vel[j][0];
+      if (d) disp++;
+      if (j === 0) {
+        tray.push([...pos[0]]);
+        lado.push(cruces % 2 === 0 ? 1 : -1);
+        const phi = Math.atan2(pos[0][1], pos[0][0]);
+        if ((phiPrev > 0 && phi <= 0 && Math.abs(phi) < 1) || (phiPrev < 0 && phi >= 0 && Math.abs(phi) < 1)) cruces++;
+        phiPrev = phi;
+      }
+      if (d) {
+        cont[j] += 1;
+        if (cont[j] >= prox[j]) {
+          prox[j] += Math.PI;
+          const v = [...vel[j]];
+          emitidos++;
+          const w = Math.pow(emitidos, -0.5); // sigma = 0.5, la línea crítica
+          sx += w*v[0]; sy += w*v[1];
+          sSig.push([sx, sy]);
+          bloque.push(v);
+          if (bloque.length === M) {
+            tBloques++;
+            const wd = Math.pow(tBloques, -0.5);
+            let bmx = 0, bmy = 0;
+            for (const bv of bloque) { bmx += bv[0]; bmy += bv[1]; }
+            dx += wd*bmx/M; dy += wd*bmy/M;
+            sDom.push([dx, dy]);
+            bloque = [];
+          }
+          let mejor = -1, mejorDot = 0;
+          for (let i = 0; i < pool.length; i++) {
+            const dd = v[0]*pool[i][0] + v[1]*pool[i][1];
+            if (dd < mejorDot) { mejorDot = dd; mejor = i; }
+          }
+          if (mejor >= 0) { pool.splice(mejor, 1); cancelaciones++; }
+          else pool.push(v);
+        }
+      }
+    }
+    coh.push(Math.hypot(mx/M, my/M));
+    z.push([mx/M, my/M]);
+    rk.push(emitidos ? cancelaciones/emitidos : 0);
+  }
+  const F = fSum / (M*n*n*n);
+  return {F, R: emitidos ? cancelaciones/emitidos : 0, disp, cruces, emitidos, cancelaciones, pool, tray, lado, r, coh, rk, z, sSig, sDom};
+}
+function veredicto(res) {
+  if (res.emitidos === 0) return "REGULAR: la trayectoria nunca toca el círculo. No hay canal.";
+  if (Math.abs(res.R - 0.5) <= 0.02 && Math.abs(res.F - 0.5) <= 0.02) return "CAÓTICO Y MEZCLADO: la energía se reparte y el canal se vacía solo.";
+  return "CAÓTICO, SIN MEZCLAR TODAVÍA: sube los choques, el error cae como 1/√n.";
+}
+function dibujarGraf(res) {
+  const cv = document.getElementById('graf'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, 560, 260);
+  ctx.strokeStyle = '#ccc';
+  [0, 0.5, 1].forEach(y => { ctx.beginPath(); ctx.moveTo(0, 260 - y*240 - 10); ctx.lineTo(560, 260 - y*240 - 10); ctx.stroke(); });
+  function linea(arr, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i < arr.length; i++) {
+      const x = i/(arr.length-1)*560, y = 260 - arr[i]*240 - 10;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  }
+  linea(res.coh, '#2e86c1');
+  linea(res.rk, '#27ae60');
+}
+function dibujarEspiral(res) {
+  const cv = document.getElementById('esp'), ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, 560, 360);
+  const serie = res.sDom.length ? res.sDom : res.sSig; // domesticada, o cruda si no hay bloques
+  if (!serie.length) { ctx.fillStyle = '#666'; ctx.font = '16px sans-serif'; ctx.fillText('Sin espiral: no hay emisiones.', 20, 30); return; }
+  let mx = 0; for (const p of serie) mx = Math.max(mx, Math.abs(p[0]), Math.abs(p[1]));
+  mx = Math.max(mx, 1);
+  const X = x => 280 + x/mx*160, Y = y => 180 - y/mx*160;
+  ctx.strokeStyle = '#999'; ctx.beginPath(); ctx.moveTo(0, 180); ctx.lineTo(560, 180); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(280, 0); ctx.lineTo(280, 360); ctx.stroke();
+  ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 1.5; ctx.beginPath();
+  for (let i = 0; i < serie.length; i++) { const x = X(serie[i][0]), y = Y(serie[i][1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke();
+  ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(280, 180, 5, 0, 2*Math.PI); ctx.fill();
+  const f = serie[serie.length-1];
+  ctx.fillStyle = '#27ae60'; ctx.beginPath(); ctx.arc(X(f[0]), Y(f[1]), 5, 0, 2*Math.PI); ctx.fill();
+  // |z(k)| con ceros en rojo
+  const cv2 = document.getElementById('ceros'), c2 = cv2.getContext('2d');
+  c2.clearRect(0, 0, 560, 260);
+  c2.strokeStyle = '#000'; c2.lineWidth = 1; c2.beginPath();
+  const mod = res.z.map(p => Math.hypot(p[0], p[1]));
+  for (let i = 0; i < mod.length; i++) { const x = i/(mod.length-1)*560, y = 250 - mod[i]*230; i ? c2.lineTo(x, y) : c2.moveTo(x, y); }
+  c2.stroke();
+  let ceros = [];
+  for (let i = 1; i < mod.length-1; i++) {
+    if (mod[i] < mod[i-1] && mod[i] <= mod[i+1] && mod[i] < 0.05) {
+      ceros.push([i+1, mod[i]]);
+      c2.fillStyle = '#c0392b'; c2.beginPath(); c2.arc(i/(mod.length-1)*560, 250 - mod[i]*230, 3, 0, 2*Math.PI); c2.fill();
+    }
+  }
+  document.getElementById('cerosTxt').textContent = ceros.length + ' ceros < 0.05, primeros en k = ' + ceros.slice(0, 6).map(c => c[0]).join(', ') + '.';
+}
+function dibujar(res) {
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const S = x => (x + 1.05) / 2.1 * 560;
+  ctx.clearRect(0, 0, 560, 560);
+  ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(S(0), S(0), res.r/2.1*560, 0, 2*Math.PI); ctx.stroke();
+  ctx.strokeStyle = '#c0392b'; ctx.setLineDash([6,4]);
+  ctx.beginPath(); ctx.moveTo(S(res.r), S(0)); ctx.lineTo(S(1), S(0)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = '#2e86c1'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  const lim = Math.min(res.tray.length, 301);
+  for (let i = 0; i < lim; i++) { const x = S(res.tray[i][0]), y = 560 - S(res.tray[i][1]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.stroke();
+  ctx.strokeStyle = '#27ae60'; ctx.lineWidth = 3;
+  for (const w of res.pool) {
+    ctx.beginPath(); ctx.moveTo(S(0), S(0)); ctx.lineTo(S(w[0]*res.r*0.9), 560 - S(w[1]*res.r*0.9)); ctx.stroke();
+  }
+  const p = res.tray[lim-1];
+  ctx.fillStyle = res.lado[lim-2] === 1 ? '#2e86c1' : '#e67e22';
+  ctx.beginPath(); ctx.arc(S(p[0]), 560 - S(p[1]), 7, 0, 2*Math.PI); ctx.fill();
+}
+function actualizar() {
+  const angulo = parseFloat(document.getElementById('angulo').value);
+  const r = parseFloat(document.getElementById('radio').value);
+  const n = parseInt(document.getElementById('n').value);
+  document.getElementById('angVal').textContent = angulo.toFixed(4);
+  document.getElementById('rVal').textContent = r.toFixed(2);
+  document.getElementById('nVal').textContent = n;
+  const res = correr(n, angulo, r);
+  const cohMedia = res.coh.reduce((a,b)=>a+b,0)/res.coh.length;
+  document.getElementById('F').textContent = res.F.toFixed(6);
+  document.getElementById('Fd').textContent = 'distancia a 0.5: ' + Math.abs(res.F-0.5).toFixed(6);
+  document.getElementById('R').textContent = res.R.toFixed(6);
+  document.getElementById('Rd').textContent = res.cancelaciones + '/' + res.emitidos + ', pool final ' + res.pool.length;
+  document.getElementById('Coh').textContent = cohMedia.toFixed(4);
+  const cohRms = Math.sqrt(res.coh.reduce((a,b)=>a+b*b,0)/res.coh.length);
+  document.getElementById('Cohd').textContent = 'inicial 1.0000, a k=100 ' + res.coh[99].toFixed(4) + ', RMS ' + cohRms.toFixed(4) + ' (azar RMS 1/√8 = 0.3536, media de azar 0.3166)';
+  document.getElementById('veredicto').textContent = veredicto(res);
+  dibujarGraf(res);
+  dibujarEspiral(res);
+  dibujar(res);
+}
+document.getElementById('correr').onclick = actualizar;
+['angulo','radio','n'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  document.getElementById('angVal').textContent = parseFloat(document.getElementById('angulo').value).toFixed(4);
+  document.getElementById('rVal').textContent = parseFloat(document.getElementById('radio').value).toFixed(2);
+  document.getElementById('nVal').textContent = document.getElementById('n').value;
+}));
+actualizar();
+</script>
+</body>
+</html>
