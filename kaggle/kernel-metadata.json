@@ -1,0 +1,14 @@
+{
+  "id": "dcpracmatic/detector-tiempo-correlacion-espaciado-gpu",
+  "title": "Detector tiempo correlacion espaciado GPU",
+  "code_file": "detector-tiempo-correlacion-espaciado-gpu.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "keywords": []
+}
