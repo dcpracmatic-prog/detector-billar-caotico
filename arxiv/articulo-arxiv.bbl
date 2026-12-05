@@ -3,17 +3,19 @@
 \bibitem{berry1985}
 M.~V. Berry.
 \newblock Semiclassical theory of spectral rigidity.
-\newblock {\em Proceedings of the Royal Society of London A}, 400, 1985.
+\newblock {\em Proceedings of the Royal Society of London A}, 400:229--251,
+  1985.
 
 \bibitem{dyson1962}
 F.~J. Dyson.
 \newblock Statistical theory of the energy levels of complex systems.
-\newblock {\em Journal of Mathematical Physics}, 3, 1962.
+\newblock {\em Journal of Mathematical Physics}, 3:140--156, 1962.
 
-\bibitem{galperin1995}
+\bibitem{galperin2003}
 G.~Galperin.
-\newblock Playing pool with pi (the number pi from a billiard point of view).
-\newblock {\em Notices of the AMS}, 42, 1995.
+\newblock Playing pool with $\pi$ (the number $\pi$ from a billiard point of
+  view).
+\newblock {\em Regular and Chaotic Dynamics}, 8(4):375--394, 2003.
 
 \bibitem{mehta2004}
 M.~L. Mehta.
@@ -23,11 +25,11 @@ M.~L. Mehta.
 \bibitem{montgomery1973}
 H.~L. Montgomery.
 \newblock The pair correlation of zeros of the zeta function.
-\newblock {\em Proceedings of Symposia in Pure Mathematics}, 24, 1973.
+\newblock {\em Proceedings of Symposia in Pure Mathematics}, 24:181--193, 1973.
 
 \bibitem{sinai1970}
 Ya.~G. Sinai.
 \newblock Dynamical systems with elastic reflections.
-\newblock {\em Russian Mathematical Surveys}, 25, 1970.
+\newblock {\em Russian Mathematical Surveys}, 25(2):137--189, 1970.
 
 \end{thebibliography}

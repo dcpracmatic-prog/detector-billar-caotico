@@ -6,130 +6,158 @@
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{booktabs}
 \usepackage{hyperref}
-\renewcommand{\figurename}{Figura}
-\renewcommand{\tablename}{Tabla}
-\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
 
-\title{Un detector de caos y mezcla en el billar de Sinaí: superposición correlacionada, espiral zeta y la confirmación de Poisson}
-\author{Arturo Salvador Balderas Hernández\\DC PRACMATIC, diciembre de 2026\\ \small Código y datos: \url{https://github.com/dcpracmatic-prog/detector-billar-caotico} (licencia MIT)}
+\title{A chaos and mixing detector in the Sinai billiard: correlated trajectory ensemble, zeta spiral, and the Poisson confirmation}
+\author{Arturo Salvador Balderas Hernández\\DC PRACMATIC, December 2026\\ \small Code and data: \url{https://github.com/dcpracmatic-prog/detector-billar-caotico} (MIT license)}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Se construye un detector de caos y mezcla sobre el billar de Sinaí. Ocho trayectorias casi idénticas corren en superposición correlacionada compartiendo un solo pool de vectores: los vectores entran cada $\pi$ choques con el dispersor y se cancelan con su opuesto; $R = $ cancelaciones / emitidos tiende a $1/2$ y $F$ tiende a $1/2$. Las fases emitidas forman una espiral parecida a la de la función zeta, $S_\sigma$; sus ceros (mínimos locales del fasor medio) se ponen a prueba contra la estadística GUE y con un test de Pitágoras en 2D y en 3D. Resultado: los ceros son un proceso de Poisson sin memoria oculta (varianza 0.9957 frente a 0.178 de GUE), confirmado en 2D y en 3D, y un promedio de fases con pesos de Nicómaco colapsa como $1/\sqrt{n}$ en caos. El resultado publicable es el negativo, medido con 5,906 espacios entre ceros.
+We build a chaos and mixing detector on the Sinai billiard. Eight nearly identical trajectories run in a correlated trajectory ensemble,\footnote{In the project code this construction is called correlated superposition; here we use ``correlated trajectory ensemble'' to avoid confusion with quantum mechanics.} sharing a single pool of vectors: vectors enter every $\pi$ scatterer hits and cancel with their opposite; $R = $ cancellations / emitted tends to $1/2$ and $F$ tends to $1/2$. The emitted phases form a spiral resembling that of the zeta function, $S_\sigma$; its zeros (local minima of the mean phasor) are tested against GUE statistics and with a Pythagoras test in 2D and in 3D. Result: the zeros are close to Poisson --- Poisson-like, not exactly Poisson (Kolmogorov--Smirnov $D = 0.0344$, $p = 1.7\times10^{-6}$ against exact Poisson; GUE is rejected overwhelmingly, $D = 0.2701$) --- with no hidden memory, confirmed in 2D and in 3D, and a Nicom\'aco-weighted phase average collapses like $1/\sqrt{n}$ in chaos. The publishable result is the negative one, measured with 5,906 spacings between zeros and confirmed at large $N$ with 1.8 million spacings.
 \end{abstract}
 
-\section{Introducción}
+\section{Introduction}
 
-El billar de Sinaí es un laboratorio clásico del caos: una partícula que rebota en una caja con un disco dispersor en el centro pierde la memoria de su condición inicial a un ritmo exponencial. Este trabajo lo usa como banco de pruebas para construir un detector práctico de caos y mezcla, que decide si una trayectoria es regular, caótica o caótica y ya mezclada, a partir de cantidades que se pueden medir contando choques, sin usar el tiempo.
+The Sinai billiard is a classical laboratory of chaos: a particle bouncing in a box with a dispersing disk in the center loses the memory of its initial condition at an exponential rate. This work uses it as a test bed to build a practical chaos and mixing detector, which decides whether a trajectory is regular, chaotic, or chaotic and already mixed, from quantities that can be measured by counting collisions, without using time.
 
-La idea central viene de Galperin \cite{galperin1995}: contar choques en lugar de medir tiempo. En el problema de Galperin, el número de choques entre dos masas que rebotan codifica los dígitos de $\pi$; aquí, el mismo conteo discreto codifica si la energía se reparte ($F \to 1/2$) y si un canal interno de vectores se vacía solo ($R \to 1/2$). El detector corre varias trayectorias a la vez en superposición correlacionada, dibuja una espiral con las fases emitidas y somete a sus ceros a dos pruebas de memoria: la estadística de espacios (GUE contra Poisson) y un test de Pitágoras en dos y tres dimensiones.
+The central idea comes from Galperin \cite{galperin2003}: count collisions instead of measuring time. In Galperin's problem, the number of collisions between two bouncing masses encodes the digits of $\pi$; here, the same discrete counting encodes whether the energy is shared ($F \to 1/2$) and whether an internal channel of vectors empties itself ($R \to 1/2$). The detector runs several trajectories at once in a correlated trajectory ensemble, draws a spiral with the emitted phases, and subjects its zeros to two memory tests: the spacing statistics (GUE against Poisson) and a Pythagoras test in two and three dimensions.
 
-Lo que este artículo prueba es un resultado negativo, medido: los ceros de la espiral son un proceso de Poisson, sin repulsión de niveles y sin memoria oculta en tiempo, radio ni fase. Lo que no prueba: no es mecánica cuántica, no dice nada sobre la hipótesis de Riemann, y $R \approx 1/2$ no es una ley física del billar, sino la estructura algebraica del mecanismo de cancelación. Esas distinciones se hacen explícitas en cada sección, porque son parte del resultado.
+What this article proves is a negative result, measured: the zeros of the spiral are close to Poisson, with no level repulsion and no hidden memory in time, radius, or phase. What it does not prove: it is not quantum mechanics, it says nothing about the Riemann hypothesis, and $R \approx 1/2$ is not a physical law of the billiard, but the algebraic structure of the cancellation mechanism. These distinctions are made explicit in each section, because they are part of the result.
 
-\section{El detector}
+\section{The detector}
 
-El billar de Sinaí \cite{sinai1970} es una caja $[-1, 1]^2$ con un dispersor circular de radio $r = 0.35$ en el centro. La partícula se mueve con velocidad de módulo 1 y rebota de forma elástica en las paredes y en el dispersor. El ángulo inicial de referencia es 0.4321 radianes y el punto de partida $(-0.7, 0.2)$. Cada choque es un paso discreto: no hay reloj, solo un contador de choques $k = 1, 2, \dots, n$.
+The Sinai billiard \cite{sinai1970} is a box $[-1, 1]^2$ with a circular scatterer of radius $r = 0.35$ in the center. The particle moves with speed of modulus 1 and bounces elastically off the walls and the scatterer. The reference initial angle is 0.4321 radians and the starting point is $(-0.7, 0.2)$. Each collision is a discrete step: there is no clock, only a collision counter $k = 1, 2, \dots, n$.
 
-La cantidad $F$ mide cómo se reparte la energía entre las dos direcciones. Con los pesos de Galperin $w_k = n^2 - n + 2k - 1$, que suman exactamente $n^3$, se define
+The quantity $F$ measures how the energy is shared between the two directions. With the Galperin weights $w_k = n^2 - n + 2k - 1$, which sum to exactly $n^3$, we define
 \begin{equation}
 F = \sum_k w_k v_x^2 / n^3.
 \end{equation}
-Medido con $n = 50{,}000$ choques, $F = 0.504455$. El valor $1/2$ no es una ley nueva: es equipartición, el promedio de $v_x^2$ cuando la velocidad se reparte por igual entre las dos direcciones. En el mismo experimento, el exponente de Lyapunov medido por el método de Benettin es $\lambda = 0.747500 \pm 0.014053$ por choque, lo que confirma el caos: dos trayectorias que parten con una diferencia de $10^{-8}$ en el ángulo se separan de forma exponencial hasta saturar en el tamaño de la caja.
+Measured with $n = 50{,}000$ collisions, $F = 0.504455$. The value $1/2$ is not a new law: it is equipartition, the average of $v_x^2$ when the velocity is shared equally between the two directions. In the same experiment, the Lyapunov exponent measured by the Benettin method is $\lambda = 0.747500 \pm 0.014053$ per collision, which confirms chaos: two trajectories starting with a difference of $10^{-8}$ in angle separate exponentially until they saturate at the size of the box.
 
-En un análisis anterior se había señalado un supuesto horizonte de predictibilidad en $k = 2{,}040$ choques, el primer $k$ en que la diferencia de $F$ entre dos trayectorias vecinas supera 0.01. Ese número no es un horizonte: al cambiar la perturbación inicial $\delta_0$, el cruce se mueve de forma no monótona, con valores 1,186, 2,040, 612 y 2,313 para $\delta_0 = 10^{-6}$, $10^{-8}$, $10^{-10}$ y $10^{-12}$. Un horizonte real debería crecer de forma logarítmica y monótona con $1/\delta_0$; aquí el cruce es una fluctuación del promedio acumulado, no un umbral físico. Se retira esa interpretación y se conserva el número solo como lo que es: un cruce de umbral en una corrida concreta.
+An earlier analysis had pointed to a supposed predictability horizon at $k = 2{,}040$ collisions, the first $k$ at which the difference in $F$ between two neighboring trajectories exceeds 0.01. That number is not a horizon: when the initial perturbation $\delta_0$ is changed, the crossing moves non-monotonically, with values 1,186, 2,040, 612 and 2,313 for $\delta_0 = 10^{-6}$, $10^{-8}$, $10^{-10}$ and $10^{-12}$. A real horizon should grow logarithmically and monotonically with $1/\delta_0$; here the crossing is a fluctuation of the cumulative average, not a physical threshold. That interpretation is withdrawn and the number is kept only as what it is: a threshold crossing in one concrete run.
 
-La geometría de Möbius de este proyecto también se corrigió. Möbius no es un giro literal de las paredes: es un círculo que cuenta primero por dentro y después por fuera. La dinámica es la del billar en la caja; la costura es el rayo $y = 0$, $x > 0$, y cada cruce de la costura cambia de lado, interno $(+1)$ a externo $(-1)$. Con $n = 50{,}000$ choques hay 4,144 cruces de costura, y $F$ se divide en $F = F_{\mathrm{interno}} + F_{\mathrm{externo}} = 0.504455$, con el lado interno en 49.1\% de los choques y el externo en 50.9\%. Ningún espejo en $y$ cambia la dinámica, porque el billar es simétrico en $y$ y $F$ solo ve $v_x^2$; lo que Möbius aporta es el conteo por vueltas, no una fuerza nueva.
+The M\"obius geometry of this project was also corrected. M\"obius is not a literal twist of the walls: it is a circle that counts first inside and then outside. The dynamics is that of the billiard in the box; the seam is the ray $y = 0$, $x > 0$, and each seam crossing changes side, inside $(+1)$ to outside $(-1)$. With $n = 50{,}000$ collisions there are 4,144 seam crossings, and $F$ splits as $F = F_{\mathrm{inside}} + F_{\mathrm{outside}} = 0.504455$, with the inside side at 49.1\% of the collisions and the outside at 50.9\%. No mirror in $y$ changes the dynamics, because the billiard is symmetric in $y$ and $F$ only sees $v_x^2$; what M\"obius contributes is the counting by laps, not a new force.
 
-\section{Superposición correlacionada, ipso facto}
+\section{Correlated trajectory ensemble, ipso facto}
 
-El detector corre $M = 8$ trayectorias a la vez, casi idénticas al inicio: ángulo base $+ j\cdot\delta$ con $\delta = 10^{-8}$, la escala de Lyapunov del proyecto. No son independientes: comparten un mismo pool. Cada vez que una trayectoria choca con el dispersor por $\pi$-ésima vez (cada $\pi$ choques con el círculo), emite un vector, su velocidad tras el rebote. Si en el pool hay un vector opuesto (producto escalar negativo), ambos se cancelan; si no, el vector se queda. Nadie le pone 0.5 como objetivo al algoritmo: $R = $ cancelaciones / emitidos sale solo en 0.5 por la cancelación opuesta, que es el canal de mínima acción. Esa es la intención de fondo: la función de mínima acción dibuja la coherencia en el mismo algoritmo.
+The detector runs $M = 8$ trajectories at once, nearly identical at the start: base angle $+ j\cdot\delta$ with $\delta = 10^{-8}$, the Lyapunov scale of the project. They are not independent: they share a single pool. Each time a trajectory hits the scatterer for the $\pi$-th time (every $\pi$ hits on the circle), it emits a vector, its velocity after the rebound. If there is an opposite vector in the pool (negative dot product), both cancel; if not, the vector stays. Nobody sets 0.5 as a target for the algorithm: $R = $ cancellations / emitted comes out at 0.5 by itself through opposite cancellation, which is the least-action channel. That is the underlying intention: the least-action function draws the coherence in the same algorithm.
 
-La identidad del pool es exacta siempre: $R = 1/2 - \mathrm{pool}_{\mathrm{final}} / (2 \cdot \mathrm{emitidos})$. Por tanto, $R$ cerca de 0.5 equivale a que el pool final sea pequeño frente a los emitidos. Medido con $n = 20{,}000$ choques, ángulo 0.4321, $M = 8$: emitidos 10,982, cancelaciones 5,490, pool final 2, pool medio 1.96, pool máximo 10, $R = 0.499909$. Lo no trivial no es la identidad, sino que el pool se mantenga acotado (media $\sim 2$, máximo 10--11) mientras los emitidos crecen a miles. Eso lo hace la cancelación opuesta con ángulos repartidos por todo el círculo.
+The pool identity is exact always: $R = 1/2 - \mathrm{pool}_{\mathrm{final}} / (2 \cdot \mathrm{emitted})$. Therefore $R$ close to 0.5 is equivalent to the final pool being small compared with the emitted vectors. Measured with $n = 20{,}000$ collisions, angle 0.4321, $M = 8$: emitted 10,982, cancellations 5,490, final pool 2, mean pool 1.96, maximum pool 10, $R = 0.499909$. The non-trivial part is not the identity, but that the pool stays bounded (mean $\sim 2$, maximum 10--11) while the emitted vectors grow into the thousands. That is done by opposite cancellation with angles spread over the whole circle.
 
-El modelo nulo lo deja claro: con vectores de ángulo uniforme aleatorio, la misma regla de emisión cada $\pi$ y la misma cancelación opuesta, sin billar, se obtiene el mismo $R = 0.499909$. Así que $R \approx 0.5$ es estructura del mecanismo, no una ley propia de la dinámica del billar. Lo que aporta el billar es repartir los ángulos ($|\mathrm{media\ de\ } e^{i\phi}| = 0.0042$) y chocar con el dispersor a ritmo constante, en torno al 22\% de los choques.
+The null model makes it clear: with uniformly random angle vectors, the same emission rule every $\pi$ and the same opposite cancellation, with no billiard, the same $R = 0.499909$ is obtained. So $R \approx 0.5$ is structure of the mechanism, not a law of the billiard dynamics itself. What the billiard contributes is spreading the angles ($|\mathrm{mean\ of\ } e^{i\phi}| = 0.0042$) and hitting the scatterer at a steady rate, about 22\% of the collisions.
 
-La coherencia de fase $C_{\mathrm{fase}}(k) = |(1/M) \sum v_j(k)|$ empieza en 1 y el caos la tira a la media 0.3170, con RMS $0.3544 = 1/\sqrt{8}$. Para $M$ fases aleatorias la media de $|C|$ es 0.3166, así que la coherencia medida es indistinguible de fases aleatorias. Hay que decirlo bien: $1/\sqrt{M}$ es el nivel RMS para $M$ fases aleatorias, no un piso. La media está por debajo del RMS por la desigualdad de Jensen, y eso es lo esperado, no una anomalía. El primer $k$ con $C < 0.5$ es 21 con $\delta = 10^{-8}$, y $R$ no depende de $\delta$: vale 0.499909--0.500000 para $\delta$ entre $10^{-8}$ y $10^{-2}$. Lo único que cambia con $\delta$ es el tiempo de decoherencia.
+The phase coherence $C_{\mathrm{phase}}(k) = |(1/M) \sum v_j(k)|$ starts at 1 and chaos pulls it down to mean 0.3170, with RMS $0.3544 = 1/\sqrt{8}$. For $M$ random phases the mean of $|C|$ is 0.3166, so the measured coherence is indistinguishable from random phases. It must be said correctly: $1/\sqrt{M}$ is the RMS level for $M$ random phases, not a floor. The mean lies below the RMS by Jensen's inequality, and that is expected, not an anomaly. The first $k$ with $C < 0.5$ is 21 with $\delta = 10^{-8}$, and $R$ does not depend on $\delta$: it is 0.499909--0.500000 for $\delta$ between $10^{-8}$ and $10^{-2}$. The only thing that changes with $\delta$ is the decoherence time.
 
-El ángulo $\pi/4$ es el control regular: la trayectoria nunca toca el dispersor, 0 choques, $R = 0$, sin canal. Es estable frente a perturbaciones con $\delta \leq 10^{-6}$, incluso con $n = 100{,}000$, y se rompe con $\delta = 10^{-4}$, cuando el haz perturbado empieza a chocar con el círculo y el sistema se vuelve caótico y mezclado.
+The angle $\pi/4$ is the regular control: the trajectory never touches the scatterer, 0 hits, $R = 0$, no channel. It is stable against perturbations with $\delta \leq 10^{-6}$, even with $n = 100{,}000$, and breaks with $\delta = 10^{-4}$, when the perturbed beam starts hitting the circle and the system becomes chaotic and mixed.
 
-\section{La espiral zeta}
+\section{The zeta spiral}
 
-Las fases emitidas forman una espiral parecida a la de la función zeta. Con $S_\sigma(k) = \sum_j e^{i\phi_j} j^{-\sigma}$, la suma de los vectores emitidos con peso $j^{-\sigma}$, el exponente $\sigma$ es un dial real: con $\sigma = 0$ la espiral se va caminando ($|S|$ máximo 79.2); con $\sigma = 0.5$, la línea crítica, se queda dando vueltas en un punto ($|S|$ máximo 6.01, final 4.81); con $\sigma = 1.0$, máximo 2.74. Esto es una analogía de diagnóstico, no una afirmación sobre la hipótesis de Riemann: $\sigma$ es un exponente de peso que se elige, no el $\sigma$ de Riemann.
+The emitted phases form a spiral resembling that of the zeta function. With $S_\sigma(k) = \sum_j e^{i\phi_j} j^{-\sigma}$, the sum of the emitted vectors with weight $j^{-\sigma}$, the exponent $\sigma$ is a real dial: with $\sigma = 0$ the spiral walks away ($|S|$ maximum 79.2); with $\sigma = 0.5$, the critical line, it stays looping around a point ($|S|$ maximum 6.01, final 4.81); with $\sigma = 1.0$, maximum 2.74. This is a diagnostic analogy, not a claim about the Riemann hypothesis: $\sigma$ is a weight exponent chosen by hand, not the $\sigma$ of Riemann.
 
-Los ``ceros'' de la espiral son los mínimos locales de $|z(k)|$ por debajo de 0.05, donde $z(k)$ es el fasor medio de las $M$ velocidades en el choque $k$. Con $M = 8$ y $n = 20{,}000$ hay 375 ceros; los primeros están en $k = 112$ ($|z| = 0.030$), 123 (0.0078), 241, 271, 288 y 294. El segundo, 0.0078, es del mismo orden que el mínimo $|\zeta| = 0.008$ del vídeo que inspiró la construcción. Es una coincidencia de escala, no una prueba de nada. El pool vacío es el cero exacto del canal: el residuo es 0 en 3,079 de 20,000 choques (15.4\%).
+The ``zeros'' of the spiral are the local minima of $|z(k)|$ below 0.05, where $z(k)$ is the mean phasor of the $M$ velocities at collision $k$. With $M = 8$ and $n = 20{,}000$ there are 375 zeros; the first are at $k = 112$ ($|z| = 0.030$), 123 (0.0078), 241, 271, 288 and 294. The second, 0.0078, is of the same order as the minimum $|\zeta| = 0.008$ of the video that inspired the construction. It is a coincidence of scale, not a proof of anything. The empty pool is the exact zero of the channel: the residue is 0 in 3,079 of 20,000 collisions (15.4\%).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{espiral.png}
-\caption{La espiral $S_\sigma$ con $\sigma = 0.5$ en el plano complejo (arriba) y $|z(k)|$ contra $k$ con los ceros en rojo (abajo). $M = 8$, ángulo 0.4321, $n = 20{,}000$. La espiral da vueltas en torno a un punto en lugar de irse caminando: $|S|$ final 4.81, máximo 6.01.}
+\caption{The spiral $S_\sigma$ with $\sigma = 0.5$ in the complex plane (top) and $|z(k)|$ against $k$ with the zeros in red (bottom). $M = 8$, angle 0.4321, $n = 20{,}000$. The spiral loops around a point instead of walking away: $|S|$ final 4.81, maximum 6.01.}
 \end{figure}
 
-\section{El efecto ráfaga y su domesticación}
+\section{The burst effect and its taming}
 
-En el barrido de semillas (53 combinaciones de ángulos, radios y posiciones iniciales) apareció un dato que parecía una revelación: la combinación ángulo 2.0911 rad, radio 0.45, daba $|S|$ máximo $= 10.15$, lejos del origen, mientras el caso base daba 6.01. La primera hipótesis fue que era la cola de la distribución. Un Monte Carlo con ángulos uniformes independientes la desmintió: con 50 sorteos y 6,673 emisiones, la media de $|S|$ máximo fue 2.49, la desviación estándar 1.27, el máximo 5.67 y la fracción por encima de 10 fue 0.00. El valor 10.15 está a unas 6 sigmas de esa distribución. No era la cola.
+In the seed sweep (53 combinations of angles, radii and starting positions) a datum appeared that looked like a revelation: the combination angle 2.0911 rad, radius 0.45, gave $|S|$ maximum $= 10.15$, far from the origin, while the base case gave 6.01. The first hypothesis was that it was the tail of the distribution. A Monte Carlo with independent uniform angles refuted it: with 50 draws and 6,673 emissions, the mean of $|S|$ maximum was 2.49, the standard deviation 1.27, the maximum 5.67 and the fraction above 10 was 0.00. The value 10.15 is about 6 sigmas from that distribution. It was not the tail.
 
-La causa real es la ráfaga de la superposición: las 8 trayectorias casi idénticas emiten vectores casi idénticos en ráfagas, y la suma cruda los cuenta 8 veces. Un Monte Carlo por bloques de 8 ángulos idénticos da $|S|$ máximo con media 9.29, desviación estándar 3.18 y rango 4.49--18.07, donde el valor 10.15 cae en el centro; y con $M = 1$ el mismo ángulo da $|S|$ máximo $= 3.59$. La distancia del centro de la espiral la pone la ráfaga, no la semilla.
+The real cause is the burst of the ensemble: the 8 nearly identical trajectories emit nearly identical vectors in bursts, and the raw sum counts them 8 times. A Monte Carlo in blocks of 8 identical angles gives $|S|$ maximum with mean 9.29, standard deviation 3.18 and range 4.49--18.07, where the value 10.15 falls in the middle; and with $M = 1$ the same angle gives $|S|$ maximum $= 3.59$. The distance of the spiral center is set by the burst, not by the seed.
 
-La domesticación lo confirma. Al promediar cada bloque de $M$ emisiones consecutivas y sumar el vector promedio de cada bloque con peso $(\text{número de bloque})^{-\sigma}$, el $|S|$ máximo cae de 10.49 a 3.09 para ese ángulo y de 6.01 a 1.60 para el caso base. Con $M = 1$ la espiral domesticada es idéntica a la cruda ($3.74 = 3.74$), como debe ser. El crecimiento con $M$ también lo confirma: $|S|$ máximo vale 1.49, 2.39, 4.39, 6.01, 7.58 y 10.38 para $M = 1, 2, 4, 8, 16$ y 32, creciendo aproximadamente como $\sqrt{M}$; la versión domesticada se queda plana, 1.49, 1.57, 1.78, 1.60, 1.22 y 1.07. Este es el detector corregido: la espiral domesticada no depende de $M$. La lección es metodológica y queda registrada: el primer efecto que parecía físico era un artefacto de la medición, y la corrección es parte del resultado.
+The taming confirms it. Averaging each block of $M$ consecutive emissions and summing the average vector of each block with weight $(\text{block number})^{-\sigma}$, the $|S|$ maximum falls from 10.49 to 3.09 for that angle and from 6.01 to 1.60 for the base case. With $M = 1$ the tamed spiral is identical to the raw one ($3.74 = 3.74$), as it should be. The growth with $M$ also confirms it: $|S|$ maximum is 1.49, 2.39, 4.39, 6.01, 7.58 and 10.38 for $M = 1, 2, 4, 8, 16$ and 32, growing approximately like $\sqrt{M}$; the tamed version stays flat, 1.49, 1.57, 1.78, 1.60, 1.22 and 1.07. This is the corrected detector: the tamed spiral does not depend on $M$. The lesson is methodological and stays on record: the first effect that looked physical was a measurement artifact, and the correction is part of the result.
 
-\section{La prueba de fuego (GUE)}
+\section{The fire test (GUE)}
 
-En la función zeta de Riemann, los espacios entre ceros siguen la estadística GUE, con repulsión de niveles: dos ceros no pueden estar muy cerca \cite{montgomery1973,dyson1962,mehta2004,berry1985}. Si los ceros de nuestra espiral fueran algo más que un proceso de Poisson, sus espacios deberían parecerse a la curva de Wigner. Se tomaron los espacios entre los 5,922 ceros de 16 ángulos (5,906 espacios), normalizados cada uno por su propia media, y se compararon con GUE, GOE y Poisson.
+In the Riemann zeta function, the spacings between zeros follow GUE statistics, with level repulsion: two zeros cannot be very close \cite{montgomery1973,dyson1962,mehta2004,berry1985}. If the zeros of our spiral were anything more than a Poisson process, their spacings should resemble the Wigner curve. The spacings between the 5,922 zeros of 16 angles (5,906 spacings) were taken, each normalized by its own mean, and compared with GUE, GOE and Poisson.
 
 \begin{table}[htbp]
 \centering
-\caption{Espacios entre los 5,906 ceros de la espiral, normalizados por su media, contra GUE, GOE y Poisson.}
+\caption{Spacings between the 5,906 zeros of the spiral, normalized by their mean, against GUE, GOE and Poisson.}
 \begin{tabular}{lcccc}
 \toprule
-Cantidad & Medido & GUE & GOE & Poisson \\
+Quantity & Measured & GUE & GOE & Poisson \\
 \midrule
-Varianza de los espacios & 0.9957 & 0.178 & 0.286 & 1.000 \\
-Fracción $s < 0.2$ & 0.1653 & 0.009 & 0.031 & 0.181 \\
-Fracción $s < 0.5$ & 0.3803 & 0.118 & --- & 0.393 \\
-Fracción $s > 2$ & 0.1256 & 0.026 & --- & 0.135 \\
+Spacing variance & 0.9957 & 0.178 & 0.286 & 1.000 \\
+Fraction $s < 0.2$ & 0.1653 & 0.009 & 0.031 & 0.181 \\
+Fraction $s < 0.5$ & 0.3803 & 0.118 & --- & 0.393 \\
+Fraction $s > 2$ & 0.1256 & 0.026 & --- & 0.135 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-El veredicto es claro: no es GUE. Los ceros son un proceso de Poisson, sin repulsión de niveles. El histograma sigue a Poisson en cada intervalo: por ejemplo, en $s = 0.12$ la densidad medida es 0.848 frente a 0.882 de Poisson y 0.050 de GUE. La explicación es de escalas: el tiempo de correlación del fasor es de unos 1.5 choques (la autocorrelación cae a $1/e$ en el lag 1), mucho menor que el espacio medio entre ceros, unos 53 choques, así que los ceros no se ven entre sí y los espacios no tienen memoria.
+The verdict is clear on one side and qualified on the other: it is not GUE, but it is not exactly Poisson either. A formal Kolmogorov--Smirnov test on the 5,906 normalized spacings rejects exact Poisson: $D = 0.0344$, $p = 1.7\times10^{-6}$ (chi-squared $30.9$, 12 degrees of freedom, $p = 0.002$), while GUE is rejected overwhelmingly: $D = 0.2701$, $p \approx 0$ (chi-squared $31{,}871$, $p \approx 0$). The deviation from Poisson is small --- at most 3.4\% in the cumulative distribution, a deficit of very small spacings, with the maximum deviation at $s \approx 0.035$ --- and it is consistent with the weak short-range correlation of the phasor, $C(1) = -0.33$. The large-$N$ confirmation (500 beams on CPU, $N = 1{,}819{,}118$ spacings) gives the same picture: KS $D = 0.0357$ against the exponential and $D = 0.3106$ against GUE, with fraction $s < 0.2$ of 0.1568 against 0.1813 for Poisson. The spacings are close to Poisson --- Poisson-like, not exactly Poisson --- and GUE is out by an order of magnitude in $D$. The histogram tracks Poisson closely in each bin: for example, at $s = 0.12$ the measured density is 0.848 against 0.882 for Poisson and 0.050 for GUE.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{gue.png}
-\caption{Histograma de los 5,906 espacios entre ceros, normalizados, contra las curvas GUE, GOE y Poisson. La varianza medida es 0.9957, la de Poisson 1.000 y la de GUE 0.178: los ceros no se repelen.}
+\caption{Histogram of the 5,906 spacings between zeros, normalized, against the GUE, GOE and Poisson curves. The measured variance is 0.9957, Poisson 1.000 and GUE 0.178: the zeros do not repel. Formally the distribution is close to Poisson, not exactly Poisson (KS $D = 0.0344$, $p = 1.7\times10^{-6}$).}
 \end{figure}
 
-\section{Pitágoras 2D: independencia en tiempo y espacio}
+\subsection{Timescale validation on GPU}
 
-Que los espacios temporales parezcan Poisson no excluye una correlación espacial oculta entre ceros. El test de Pitágoras la busca directamente. Para cada par de ceros consecutivos se toman dos catetos: $\Delta k$, el tiempo entre ceros, y $\Delta z = |z_{i+1} - z_i|$, la distancia en el plano complejo entre los dos fasores. Cada cateto se normaliza por su media, así ambos valen $\approx 1$ de media y quedan en la misma escala. La hipotenusa es $D = \sqrt{\Delta k^2 + \Delta z^2}$. Si el sistema fuera GUE, con memoria, los ceros se repelerían: cuando $\Delta k$ es muy pequeño, $\Delta z$ se haría grande para compensar y la hipotenusa se mantendría más constante. Si es Poisson, los catetos son independientes y $D$ es tan ancha como lo sea el control remezclado.
+To validate the timescales, we ran massive GPU simulations (3.6 million zeros). We measured the phasor correlation time to be $\sim$1 collision ($C_z(1) = -0.33$), while beam decoherence occurs at $\sim$21 collisions (theory $\ln(1/\delta)/\lambda \approx 24.6$). The $\sim$53-collision spacing follows purely from the Rayleigh statistics of local minima. The run used a Tesla T4, 182~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions, with 3,628,038 zeros in total. The scale argument is even stronger with the measured numbers: the correlation time ($\sim$1 collision) is far below the mean spacing between zeros ($\sim$55 collisions), so the zeros do not see each other and the spacings carry no memory.
 
-Medido con 5,906 pares: la correlación de Pearson entre $\Delta k$ y $\Delta z$ es $r = 0.0105$ y la de Spearman $\rho = -0.0067$, frente a $r = -0.0069$ del control remezclado. Las medias condicionales de $\Delta z$ por bin de $\Delta k$ son 1.0201, 0.9990, 0.9867, 0.9987 y 1.0039: planas en 1.00 en todos los bines, incluido el de $\Delta k$ más pequeño. La hipotenusa $D$ medida tiene media 1.5598, desviación estándar 0.8857 y CV 0.5679; la remezclada (20 veces) tiene desviación estándar 0.8863 y CV 0.5683. La medida está a $-0.31$ sigmas del control, y el histograma de $D$ coincide bin por bin con el remezclado. Si hubiera compensación total ($\Delta k + \Delta z = 2$), $D$ tendría CV $\approx 0.39$, mucho más angosta. No hay hipérbola ni elipse: tiempo y espacio no se hablan.
+\begin{table}[htbp]
+\centering
+\caption{Timescales and Rayleigh checks: theory against the GPU run (Tesla T4, 1,000 beams, 3,628,038 zeros).}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Theory & Measured (GPU) \\
+\midrule
+$C_z(1)$ & $-0.33$ (CPU) & $-0.3330$ \\
+First lag with $C_z < 1/e$ & 1 & 1 \\
+$\tau_{\mathrm{int}}(z)$ & $\sim$0.2 & 0.177 \\
+$\tau_{\mathrm{int}}(|z|)$ & $\sim$1.4 & 1.335 \\
+$C_{|z|}(1)$ & small positive & 0.1047 \\
+$E|z|^2$ & 0.125 & 0.1251 \\
+$E|z|$ & 0.3133 & 0.3159 \\
+$P(|z| < 0.05)$ & 0.0198 & 0.0187 \\
+Zero rate /1000 (i.i.d.) & 19.41 & $18.14 \pm 0.01$ \\
+Mean spacing (i.i.d.) & 51.51 & $55.10 \pm 0.03$ \\
+$k_{\mathrm{decoherence}}$ ($\ln(1/\delta)/\lambda$) & 24.6 & median 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The remaining numbers agree as well: median spacing 39.0 collisions, mean decoherence 22.8, quartiles $Q_{25} = 20$, $Q_{75} = 25$, and measured-to-theory rate ratio 0.934. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
+
+\section{Pythagoras 2D: independence in time and space}
+
+That the time spacings look Poisson-like does not rule out a hidden spatial correlation between zeros. The Pythagoras test looks for it directly. For each pair of consecutive zeros two legs are taken: $\Delta k$, the time between zeros, and $\Delta z = |z_{i+1} - z_i|$, the distance in the complex plane between the two phasors. Each leg is normalized by its mean, so both are $\approx 1$ on average and share the same scale. The hypotenuse is $D = \sqrt{\Delta k^2 + \Delta z^2}$. If the system were GUE, with memory, the zeros would repel: when $\Delta k$ is very small, $\Delta z$ would grow to compensate and the hypotenuse would stay more constant. If it is Poisson, the legs are independent and $D$ is as wide as the shuffled control.
+
+Measured with 5,906 pairs: the Pearson correlation between $\Delta k$ and $\Delta z$ is $r = 0.0105$ and Spearman's $\rho = -0.0067$, against $r = -0.0069$ for the shuffled control. The conditional means of $\Delta z$ per $\Delta k$ bin are 1.0201, 0.9990, 0.9867, 0.9987 and 1.0039: flat at 1.00 in every bin, including the one with the smallest $\Delta k$. The measured hypotenuse $D$ has mean 1.5598, standard deviation 0.8857 and CV 0.5679; the shuffled one (20 times) has standard deviation 0.8863 and CV 0.5683. The measurement is at $-0.31$ sigmas from the control, and the histogram of $D$ matches the shuffled one bin by bin. If there were total compensation ($\Delta k + \Delta z = 2$), $D$ would have CV $\approx 0.39$, much narrower. There is no hyperbola and no ellipse: time and space do not talk to each other.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{pitagoras.png}
-\caption{Test de Pitágoras 2D, 5,906 pares. Izquierda: nube $\Delta k$ contra $\Delta z$, $r = 0.01$. Centro: medias condicionales de $\Delta z$ por bin de $\Delta k$, planas en 1.00. Derecha: histograma de la hipotenusa $D$ medida contra la remezclada, idénticas (CV 0.568 contra 0.568). No hay memoria oculta.}
+\caption{Pythagoras 2D test, 5,906 pairs. Left: $\Delta k$ against $\Delta z$ scatter, $r = 0.01$. Center: conditional means of $\Delta z$ per $\Delta k$ bin, flat at 1.00. Right: histogram of the hypotenuse $D$ measured against the shuffled one, identical (CV 0.568 against 0.568). No hidden memory.}
 \end{figure}
 
-Un matiz honesto: la nube del scatter no es circular aunque no haya nada, porque los catetos tienen marginales distintas ($\Delta k$ exponencial con desviación estándar 1.0; $\Delta z$ tipo Rayleigh con desviación estándar 0.47). La nube es alargada en $X$ por construcción. Lo que decide no es la forma visual, son los números: correlación $\approx 0$ y $D$ igual que el control remezclado.
+An honest caveat: the scatter cloud is not circular even when there is nothing there, because the legs have different marginals ($\Delta k$ exponential with standard deviation 1.0; $\Delta z$ Rayleigh-like with standard deviation 0.47). The cloud is elongated along $X$ by construction. What decides is not the visual shape, but the numbers: correlation $\approx 0$ and $D$ equal to the shuffled control.
 
-\section{Pitágoras 3D: tiempo, radio y fase}
+\section{Pythagoras 3D: time, radius and phase}
 
-El test se extiende a tres catetos ortogonales: $\Delta k$ (tiempo entre ceros), $\Delta r = ||z_{i+1}| - |z_i||$ (diferencia de módulos, ortogonal al ángulo) y $\Delta\theta = |\arg(z_{i+1}/z_i)|$ (ángulo entre los fasores, en $[0, \pi]$). La hipotenusa tridimensional es $D_3 = \sqrt{\Delta k^2 + \Delta r^2 + \Delta\theta^2}$, con cada cateto normalizado por su media.
+The test extends to three orthogonal legs: $\Delta k$ (time between zeros), $\Delta r = ||z_{i+1}| - |z_i||$ (difference of moduli, orthogonal to the angle) and $\Delta\theta = |\arg(z_{i+1}/z_i)|$ (angle between the phasors, in $[0, \pi]$). The three-dimensional hypotenuse is $D_3 = \sqrt{\Delta k^2 + \Delta r^2 + \Delta\theta^2}$, with each leg normalized by its mean.
 
-Medido con $n = 20{,}000$ y 5,906 pares: $D_3$ tiene media 2.0071 y CV 0.4621, frente a $0.4615 \pm 0.0022$ del control remezclado, una diferencia de $+0.24$ sigmas. Las correlaciones son 0.0064 ($\Delta k$ contra $\Delta r$), 0.0100 ($\Delta k$ contra $\Delta\theta$) y $-0.0014$ ($\Delta r$ contra $\Delta\theta$), todas compatibles con cero, y las medias condicionales se mantienen planas en 1.00. Con $n = 15{,}000$ y 4,437 pares el resultado es el mismo: CV 0.4575 contra $0.4581 \pm 0.0024$ del control ($-0.25$ sigmas). Veredicto: independencia total en las tres coordenadas. No hay memoria oculta en tiempo, radio ni fase. La estadística de Poisson se mantiene en 3D, igual que en 2D.
+Measured with $n = 20{,}000$ and 5,906 pairs: $D_3$ has mean 2.0071 and CV 0.4621, against $0.4615 \pm 0.0022$ for the shuffled control, a difference of $+0.24$ sigmas. The correlations are 0.0064 ($\Delta k$ against $\Delta r$), 0.0100 ($\Delta k$ against $\Delta\theta$) and $-0.0014$ ($\Delta r$ against $\Delta\theta$), all consistent with zero, and the conditional means stay flat at 1.00. With $n = 15{,}000$ and 4,437 pairs the result is the same: CV 0.4575 against $0.4581 \pm 0.0024$ for the control ($-0.25$ sigmas). Verdict: total independence in the three coordinates. There is no hidden memory in time, radius or phase. Poisson-like statistics hold in 3D, as in 2D.
 
 \begin{table}[htbp]
 \centering
-\caption{Hipotenusa $D_3$ medida contra el control remezclado (30 permutaciones independientes de los tres catetos).}
+\caption{Hypotenuse $D_3$ measured against the shuffled control (30 independent permutations of the three legs).}
 \begin{tabular}{lccccc}
 \toprule
-$n$ & pares & $D_3$ media & CV medida & CV remezclado & diferencia \\
+$n$ & pairs & $D_3$ mean & CV measured & CV shuffled & difference \\
 \midrule
-15,000 & 4,437 & 2.0073 & 0.4575 & $0.4581 \pm 0.0024$ & $-0.25\,\sigma$ \\
+15,000 & 4,437 & 2.0073 & 0.4575 & $0.4581 \pm 0.0022$ & $-0.25\,\sigma$ \\
 20,000 & 5,906 & 2.0071 & 0.4621 & $0.4615 \pm 0.0022$ & $+0.24\,\sigma$ \\
 \bottomrule
 \end{tabular}
@@ -138,23 +166,21 @@ $n$ & pares & $D_3$ media & CV medida & CV remezclado & diferencia \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{pitagoras3d.png}
-\caption{Test de Pitágoras 3D, 5,906 pares. Izquierda: histograma de la hipotenusa $D_3$ medida contra la remezclada (CV 0.462 contra 0.462). Derecha: medias condicionales de $\Delta r$ y $\Delta\theta$ por bin de $\Delta k$, planas en 1.00. Independencia en las tres coordenadas.}
+\caption{Pythagoras 3D test, 5,906 pairs. Left: histogram of the hypotenuse $D_3$ measured against the shuffled one (CV 0.462 against 0.462). Right: conditional means of $\Delta r$ and $\Delta\theta$ per $\Delta k$ bin, flat at 1.00. Independence in the three coordinates.}
 \end{figure}
 
-Un matiz honesto: $\Delta\theta$ es ruido uniforme por construcción. Los dos fasores de un par de ceros son casi cero ($|z| < 0.05$), así que el ángulo entre ellos es uniforme en $[0, \pi]$: su desviación estándar medida es 0.5785 y la uniforme predice $1/\sqrt{3} = 0.5774$. El cateto $\theta$ no aporta información más allá de la uniformidad; el test sigue siendo válido, pero no hay que leerle más.
+An honest caveat: $\Delta\theta$ is uniform noise by construction. The two phasors of a zero pair are almost zero ($|z| < 0.05$), so the angle between them is uniform in $[0, \pi]$: its measured standard deviation is 0.5785 and the uniform prediction is $1/\sqrt{3} = 0.5774$. The $\theta$ leg carries no information beyond uniformity; the test is still valid, but it should not be over-read.
 
-\section{Nicómaco aplicado a la suma de fases}
+\section{Nic\'omaco as a check on the phase average}
 
-La identidad de Nicómaco, $n^3 = \sum_{j=1}^n (n^2 - n + 2j - 1)$, es el mismo peso que ya usa $F$, pero aquí pesa fases, no energías. Con $Z_{\mathrm{Nic}}(n) = (1/n^3) \sum e^{i\phi_j} (n^2 - n + 2j - 1)$, los pesos suman exactamente $n^3$, así que $|Z_{\mathrm{Nic}}| \leq 1$ siempre. Todos los choques pesan casi igual ($\approx 1/n$) con una rampa lineal leve hacia los últimos. Es el peso temporal inverso de $S_\sigma$: en $S_{0.5}$ el peso $j^{-0.5}$ ancla la suma al arranque y va apagando el presente; aquí todos pesan parecido.
-
-En caos, $|Z_{\mathrm{Nic}}|$ cae de 0.02--0.12 (100 emisiones) a 0.0028--0.0071 (unas 11,000 emisiones) en 4 ángulos, siguiendo $1/\sqrt{n}$ dentro de un factor $\approx 3$, mientras $|S_{0.5}|$ se queda en 3.26--6.10. La pendiente log-log es ruidosa ($-0.25$ a $-0.74$ según el ángulo): el $1/\sqrt{n}$ se confirma en magnitud, no como pendiente limpia en una sola corrida. Como detector práctico, $Z_{\mathrm{Nic}}$ sirve mucho mejor como termómetro directo de mezcla de fase que como espiral visual, porque aplasta las vueltas al encoger todo como $1/\sqrt{n}$.
+The Nic\'omaco identity, $n^3 = \sum_{j=1}^n (n^2 - n + 2j - 1)$, uses the same weights that $F$ already uses, but here it weights phases instead of energies. Its role in this article is a check: it verifies that the Nic\'omaco weights do not bias the phase average. With $Z_{\mathrm{Nic}}(n) = (1/n^3) \sum e^{i\phi_j} (n^2 - n + 2j - 1)$ the weights sum to exactly $n^3$, so $|Z_{\mathrm{Nic}}| \leq 1$ always, and in chaos $|Z_{\mathrm{Nic}}|$ collapses like $1/\sqrt{n}$, from 0.02--0.12 at 100 emissions to 0.0028--0.0071 at about 11,000 emissions in 4 angles, while $|S_{0.5}|$ stays at 3.26--6.10. The check comes out clean: $|Z_{\mathrm{Nic}} - Z_{\mathrm{simple}}| = 0.00000$ to 5 decimals, so the Nic\'omaco ramp adds nothing measurable over plain averaging; $S_{\mathrm{Nic},0.5}$ coincides with $Z_{\mathrm{Nic}}$ to 4 decimals in chaos and in controls, collapsing like $1/\sqrt{n}$ rather than staying $O(1)$ (the $O(1)$ value is only the coherent ceiling, reached with aligned phases: the constant-phase control gives 1.0000); and the regular orbit $\pi/4$ also gives $\approx 0$, with $|Z_{\mathrm{Nic}}| = \sqrt{2}/n^2$ exactly ($3.5\times10^{-9}$ at $n = 20{,}000$, log-log slope $-2.000$), because its 4 phases sum to zero in each cycle. The synthetic controls with 11,070 phases agree (constant 1.0000; biased in $[-0.3, 0.3]$, 0.9848 $= \sin 0.3 / 0.3$; random, 0.0086 against $1/\sqrt{n} = 0.0095$). $Z_{\mathrm{Nic}}$ measures the mean phasor, not chaos itself: it separates chaos from order with nonzero mean, not from order with zero mean.
 
 \begin{table}[htbp]
 \centering
-\caption{$|Z_{\mathrm{Nic}}|$ final en 4 ángulos ($M = 8$, $n = 20{,}000$ choques) frente a $1/\sqrt{n_e}$ y $|S_{0.5}|$ final.}
+\caption{$|Z_{\mathrm{Nic}}|$ final in 4 angles ($M = 8$, $n = 20{,}000$ collisions) against $1/\sqrt{n_e}$ and $|S_{0.5}|$ final.}
 \begin{tabular}{lccc}
 \toprule
-Ángulo base & $|Z_{\mathrm{Nic}}|$ final & $1/\sqrt{n_e}$ & $|S_{0.5}|$ final \\
+Base angle & $|Z_{\mathrm{Nic}}|$ final & $1/\sqrt{n_e}$ & $|S_{0.5}|$ final \\
 \midrule
 0.4321 & 0.0028 & 0.0095 & 4.81 \\
 1.1234 & 0.0047 & 0.0095 & 6.10 \\
@@ -164,39 +190,37 @@ En caos, $|Z_{\mathrm{Nic}}|$ cae de 0.02--0.12 (100 emisiones) a 0.0028--0.0071
 \end{tabular}
 \end{table}
 
-Tres matices honestos, medidos. Primero, $Z_{\mathrm{Nic}}$ es casi el promedio simple: $|Z_{\mathrm{Nic}} - Z_{\mathrm{simple}}| = 0.00000$ a 5 decimales. La rampa de Nicómaco no añade nada medible sobre promediar sin más. Segundo, $S_{\mathrm{Nic},0.5}$ coincide con $Z_{\mathrm{Nic}}$ a 4 decimales en caos y en controles: en caos colapsa como $1/\sqrt{n}$, no se queda en $O(1)$; el $O(1)$ es solo el techo coherente, que se alcanza cuando las fases están alineadas (el control de fase constante da 1.0000). Las dos formas son el mismo detector. Tercero, la órbita regular $\pi/4$ también da $\approx 0$: $|Z_{\mathrm{Nic}}| = \sqrt{2}/n^2$ exacto ($3.5\times10^{-9}$ con $n = 20{,}000$, pendiente log-log $-2.000$), porque sus 4 fases suman cero en cada ciclo. $Z_{\mathrm{Nic}}$ mide la media del fasor, no el caos en sí: distingue caos de orden con media no nula, no de orden con media cero.
-
-Controles sintéticos con 11,070 fases: fase constante $|Z_{\mathrm{Nic}}| = 1.0000$; fase sesgada en $[-0.3, 0.3]$, 0.9848 ($= \sin 0.3 / 0.3$); fase al azar, 0.0086 frente a $1/\sqrt{n} = 0.0095$.
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{nicomaco.png}
-\caption{Nicómaco sobre fases. Izquierda: $|Z_{\mathrm{Nic}}|$ contra el número de emisiones, en escala log-log, para 4 ángulos, junto a la referencia $1/\sqrt{n}$. Derecha: $|Z_{\mathrm{Nic}}|$ final ($\approx 0.005$) frente a $|S_{0.5}|$ final ($\approx 4$--$6$): el termómetro colapsa, la espiral no.}
+\caption{Nic\'omaco on phases. Left: $|Z_{\mathrm{Nic}}|$ against the number of emissions, on log-log scale, for 4 angles, with the $1/\sqrt{n}$ reference. Right: $|Z_{\mathrm{Nic}}|$ final ($\approx 0.005$) against $|S_{0.5}|$ final ($\approx 4$--$6$): the thermometer collapses, the spiral does not.}
 \end{figure}
 
-\section{Discusión y límites honestos}
+\section{Discussion and honest limits}
 
-Lo que queda probado, con números: el detector distingue órbitas regulares ($\pi/4$, 0 choques con el dispersor) de caóticas ($F \to 0.5$, $R \to 0.5$, $\lambda \approx 0.75$ por choque). La espiral zeta con $\sigma = 0.5$ se queda dando vueltas en un punto en lugar de irse caminando, y sus ceros son un proceso de Poisson: varianza de espacios 0.9957, sin repulsión de niveles, sin memoria oculta en 2D ($D$ igual que el control a $-0.31$ sigmas) ni en 3D ($+0.24$ sigmas). El efecto ráfaga, que al principio parecía una señal de la semilla, se identificó como artefacto de la superposición y se corrigió con la domesticación por bloques. El termómetro de Nicómaco colapsa como $1/\sqrt{n}$ en caos y vale 1 en orden con media no nula.
+What is proven, with numbers: the detector distinguishes regular orbits ($\pi/4$, 0 scatterer hits) from chaotic ones ($F \to 0.5$, $R \to 0.5$, $\lambda \approx 0.75$ per collision). The zeta spiral with $\sigma = 0.5$ stays looping around a point instead of walking away, and its zeros are close to Poisson: spacing variance 0.9957, no level repulsion, no hidden memory in 2D ($D$ equal to the control at $-0.31$ sigmas) or in 3D ($+0.24$ sigmas). The burst effect, which at first looked like a seed signal, was identified as an artifact of the ensemble and corrected with block taming. The Nic\'omaco thermometer collapses like $1/\sqrt{n}$ in chaos and equals 1 in order with nonzero mean.
 
-Lo que no queda probado, y hay que decirlo con la misma claridad: esto es un conjunto clásico de trayectorias que comparten un pool, no mecánica cuántica; no hay superposición cuántica aquí. Los ``ceros'' son mínimos locales de $|z(k)|$, no ceros de la función zeta de Riemann, y $\sigma$ es un exponente de peso elegido a mano. $R \approx 0.5$ es la identidad algebraica del pool más un pool acotado, y el modelo nulo sin billar da el mismo $R$; el billar aporta ángulos uniformes y un ritmo constante de choques, nada más. $Z_{\mathrm{Nic}}$ no ve la órbita regular $\pi/4$, porque su media de fase es cero. Y el supuesto horizonte $k = 2{,}040$ no era un horizonte.
+What is not proven, and must be said with the same clarity: this is a classical set of trajectories sharing a pool, not quantum mechanics; there is no quantum superposition here. The ``zeros'' are local minima of $|z(k)|$, not zeros of the Riemann zeta function, and $\sigma$ is a weight exponent chosen by hand. $R \approx 0.5$ is the algebraic identity of the pool plus a bounded pool, and the null model without a billiard gives the same $R$; the billiard contributes uniform angles and a steady rate of hits, nothing more. $Z_{\mathrm{Nic}}$ does not see the regular orbit $\pi/4$, because its phase mean is zero. And the supposed horizon $k = 2{,}040$ was not a horizon.
 
-El resultado publicable es el negativo. Un billar clásico, discretizado por choques y medido con 5,906 espacios, produce una secuencia de cancelaciones locales sin memoria, y tres pruebas independientes (GUE, Pitágoras 2D, Pitágoras 3D) lo confirman con los mismos números. Que el caos no deje huella de memoria en los ceros de la espiral es un hecho medido, no una falta de estadística: con casi seis mil espacios, una repulsión del tipo GUE habría aparecido con claridad.
+The publishable result is the negative one. A classical billiard, discretized by collisions and measured with 5,906 spacings --- confirmed at large $N$ with 1.8 million spacings --- produces a sequence of local cancellations with no memory, and three independent tests (GUE, Pythagoras 2D, Pythagoras 3D) confirm it with the same numbers: the spacing test rules out GUE decisively while showing the distribution is close to, but not exactly, Poisson, and the two Pythagoras tests confirm independence in time, space, radius and phase. That chaos leaves no memory trace in the zeros of the spiral is a measured fact, not a lack of statistics: with almost six thousand spacings, a GUE-type repulsion would have shown up clearly.
 
-\section{Reproducibilidad}
+\section{Reproducibility}
 
-Todo el código, los datos del barrido y las figuras están en el repositorio detector-billar-caotico (licencia MIT). Solo se necesita Python 3 y NumPy. Los comandos reproducen cada resultado de este artículo:
+All the code, the sweep data and the figures are in the detector-billar-caotico repository (MIT license). Only Python 3 and NumPy are needed. The commands reproduce every result in this article:
 
 \begin{itemize}
-\item \texttt{python3 src/detector.py} --- el detector: $F$, $R$, coherencia de fase y $|Z_{\mathrm{Nic}}|$.
-\item \texttt{python3 src/espiral.py} --- la espiral zeta, los ceros y la espiral domesticada.
-\item \texttt{python3 src/gue.py} --- la prueba de fuego: espacios entre ceros contra GUE.
-\item \texttt{python3 src/pitagoras.py} --- Pitágoras 2D: $\Delta k$ contra $\Delta z$ y la hipotenusa $D$.
-\item \texttt{python3 src/pitagoras3d.py} --- Pitágoras 3D: $\Delta k$, $\Delta r$, $\Delta\theta$ y la hipotenusa $D_3$.
-\item \texttt{python3 src/nicomaco.py} --- Nicómaco sobre fases: $Z_{\mathrm{Nic}}$ y $S_{\mathrm{Nic},\sigma}$.
-\item \texttt{python3 src/barrido.py} --- el barrido de semillas: 53 combinaciones.
+\item \texttt{python3 src/detector.py} --- the detector: $F$, $R$, phase coherence and $|Z_{\mathrm{Nic}}|$.
+\item \texttt{python3 src/espiral.py} --- the zeta spiral, the zeros and the tamed spiral.
+\item \texttt{python3 src/gue.py} --- the fire test: spacings between zeros against GUE.
+\item \texttt{python3 src/pitagoras.py} --- Pythagoras 2D: $\Delta k$ against $\Delta z$ and the hypotenuse $D$.
+\item \texttt{python3 src/pitagoras3d.py} --- Pythagoras 3D: $\Delta k$, $\Delta r$, $\Delta\theta$ and the hypotenuse $D_3$.
+\item \texttt{python3 src/nicomaco.py} --- Nic\'omaco on phases: $Z_{\mathrm{Nic}}$ and $S_{\mathrm{Nic},\sigma}$.
+\item \texttt{python3 src/barrido.py} --- the seed sweep: 53 combinations.
 \end{itemize}
 
-Las pruebas automatizadas cubren el detector (11/11), la espiral (11/11), Nicómaco (8/8) y Pitágoras 3D (3/3), y se corren con \texttt{python3 tests/test\_*.py}. Los números de este artículo corresponden a $M = 8$ trayectorias, $\delta = 10^{-8}$, $\sigma = 0.5$, radio del dispersor 0.35, ángulo base 0.4321 y $n = 20{,}000$ choques, salvo donde se indica otro valor.
+The GPU timescale validation is the Kaggle notebook \texttt{kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb} (Tesla T4, 182~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions).
+
+The automated tests cover the detector (11/11), the spiral (11/11), Nic\'omaco (8/8) and Pythagoras 3D (3/3), and run with \texttt{python3 tests/test\_*.py}. The numbers in this article correspond to $M = 8$ trajectories, $\delta = 10^{-8}$, $\sigma = 0.5$, scatterer radius 0.35, base angle 0.4321 and $n = 20{,}000$ collisions, except where another value is stated.
 
 \bibliographystyle{plain}
 \bibliography{references}

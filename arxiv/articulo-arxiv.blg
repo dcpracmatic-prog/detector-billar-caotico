@@ -5,24 +5,24 @@ The style file: plain.bst
 Database file #1: references.bib
 You've used 6 entries,
             2118 wiz_defined-function locations,
-            532 strings with 4631 characters,
-and the built_in function-call counts, 1285 in all, are:
-= -- 126
+            537 strings with 4686 characters,
+and the built_in function-call counts, 1715 in all, are:
+= -- 181
 > -- 42
 < -- 0
 + -- 19
 - -- 12
-* -- 57
-:= -- 248
+* -- 113
+:= -- 293
 add.period$ -- 18
 call.type$ -- 6
 change.case$ -- 24
 chr.to.int$ -- 0
 cite$ -- 6
-duplicate$ -- 62
-empty$ -- 108
+duplicate$ -- 67
+empty$ -- 155
 format.name$ -- 12
-if$ -- 259
+if$ -- 351
 int.to.chr$ -- 0
 int.to.str$ -- 6
 missing$ -- 7
@@ -32,15 +32,15 @@ pop$ -- 17
 preamble$ -- 1
 purify$ -- 18
 quote$ -- 0
-skip$ -- 46
+skip$ -- 41
 stack$ -- 0
-substring$ -- 31
+substring$ -- 156
 swap$ -- 6
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 22
 warning$ -- 0
-while$ -- 12
+while$ -- 22
 width$ -- 7
 write$ -- 68
