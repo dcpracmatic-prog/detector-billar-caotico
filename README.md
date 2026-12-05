@@ -470,6 +470,8 @@ detector-billar-caotico/
   LICENSE             # MIT
   articulo-arxiv.pdf  # artículo completo para arXiv (11 páginas)
   .src-arxiv/index.html  # fuente editable del artículo
+  arxiv-submission.zip  # envío a arXiv: .tex + .bbl + .bib + 5 figuras
+  arxiv/            # fuente LaTeX (.tex, .bib, .bbl) y PDF compilado
   informe-efecto-rafaga-pitagoras.pdf  # el documento: el engaño de la ráfaga y Pitágoras
   .src/index.html     # fuente editable del informe
   espiral.png         # la espiral S_sigma y |z(k)| con ceros
