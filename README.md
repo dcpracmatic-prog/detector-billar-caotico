@@ -468,6 +468,8 @@ detector-billar-caotico/
   requirements.txt
   app/index.html      # aplicación web, sin dependencias
   LICENSE             # MIT
+  articulo-arxiv.pdf  # artículo completo para arXiv (11 páginas)
+  .src-arxiv/index.html  # fuente editable del artículo
   informe-efecto-rafaga-pitagoras.pdf  # el documento: el engaño de la ráfaga y Pitágoras
   .src/index.html     # fuente editable del informe
   espiral.png         # la espiral S_sigma y |z(k)| con ceros
