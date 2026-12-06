@@ -88,7 +88,7 @@ def correr_espiral(n=20000, base=0.4321, m=8, delta=1e-8, r_disp=0.35,
                 cont[j] += 1.0
                 if cont[j] >= prox[j]:
                     prox[j] += math.pi
-                    v = vel[j] / np.linalg.norm(vel[j])
+                    v = vel[j] / math.sqrt(vel[j][0] ** 2 + vel[j][1] ** 2)
                     emitidos += 1
                     emitidos_paso.append(v)
                     w = emitidos ** (-sigma) if sigma > 0 else 1.0
@@ -98,7 +98,7 @@ def correr_espiral(n=20000, base=0.4321, m=8, delta=1e-8, r_disp=0.35,
                     mejor = None
                     mejor_dot = 0.0
                     for i, ww in enumerate(pool):
-                        d = float(np.dot(v, ww))
+                        d = v[0] * ww[0] + v[1] * ww[1]
                         if d < mejor_dot:
                             mejor_dot = d
                             mejor = i

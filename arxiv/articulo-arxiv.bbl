@@ -6,11 +6,17 @@ M.~V. Berry.
 \newblock {\em Proceedings of the Royal Society of London A}, 400:229--251,
   1985.
 
-\bibitem{dahlqvist1996}
+\bibitem{bohigas1984}
+O.~Bohigas, M.~J. Giannoni, and C.~Schmit.
+\newblock Characterization of chaotic quantum spectra and universality of level
+  fluctuation laws.
+\newblock {\em Physical Review Letters}, 52(1):1--4, 1984.
+
+\bibitem{dahlqvist1997}
 P.~Dahlqvist.
 \newblock The lyapunov exponent in the sinai billiard in the small scatterer
   limit.
-\newblock {\em arXiv:chao-dyn/9601007}, 1996.
+\newblock {\em Nonlinearity}, 10(1):159--173, 1997.
 
 \bibitem{dyson1962}
 F.~J. Dyson.

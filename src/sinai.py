@@ -13,6 +13,11 @@ Reglas (medidas, no supuestas):
   con el más opuesto y salen los dos (canal de mínima acción).
 - Función estable: R = cancelaciones / emitidos -> 1/2.
   emitidos = pool_final + 2*cancelaciones.
+- Reproducibilidad: los productos punto y las normas se calculan con
+  floats de Python (math.sqrt), no con np.dot/np.linalg.norm: BLAS
+  redondea distinto según la compilación (Debian vs rueda PyPI) y el
+  caos amplifica 1 ulp hasta cambiar los conteos enteros (1,389 en
+  vez de 1,404 emitidos con la rueda PyPI).
 """
 import math
 import numpy as np
@@ -42,11 +47,11 @@ def paso(pos, vel, r_disp=0.35):
     if r_disp > 0:
         # Reflexión inmediata sobre el dispersor (reversibilidad):
         # la partícula está sobre el círculo y se mueve hacia dentro.
-        nrm_p = float(np.linalg.norm(pos))
+        nrm_p = math.sqrt(pos[0] * pos[0] + pos[1] * pos[1])
         if nrm_p > 0 and abs(nrm_p - r_disp) < 1e-12 \
-                and float(np.dot(pos, vel)) < 0:
+                and (pos[0] * vel[0] + pos[1] * vel[1]) < 0:
             normal = pos / nrm_p
-            vel = vel - 2.0 * float(np.dot(vel, normal)) * normal
+            vel = vel - 2.0 * (vel[0] * normal[0] + vel[1] * normal[1]) * normal
     # Reflexión inmediata sobre pared (reversibilidad): la partícula
     # está sobre la pared y se mueve hacia fuera de la caja.
     for i in (0, 1):
@@ -68,8 +73,8 @@ def paso(pos, vel, r_disp=0.35):
     t_pared = min(tx, ty)
     t_circ = float("inf")
     if r_disp > 0:
-        b = 2.0 * np.dot(pos, vel)
-        c = np.dot(pos, pos) - r_disp ** 2
+        b = 2.0 * (pos[0] * vel[0] + pos[1] * vel[1])
+        c = (pos[0] * pos[0] + pos[1] * pos[1]) - r_disp ** 2
         disc = b ** 2 - 4 * c
         if disc > 0:
             t1 = (-b - math.sqrt(disc)) / 2.0
@@ -77,8 +82,8 @@ def paso(pos, vel, r_disp=0.35):
                 t_circ = t1
     if t_circ < t_pared:
         pos = pos + vel * t_circ
-        normal = pos / np.linalg.norm(pos)
-        vel = vel - 2.0 * np.dot(vel, normal) * normal
+        normal = pos / math.sqrt(pos[0] * pos[0] + pos[1] * pos[1])
+        vel = vel - 2.0 * (vel[0] * normal[0] + vel[1] * normal[1]) * normal
         return pos, vel, True
     pos = pos + vel * t_pared
     # Esquina: llega a x=±1 e y=±1 a la vez, se invierten las dos.
@@ -122,13 +127,13 @@ def correr(n=20000, angulo=0.4321, r_disp=0.35):
         if disp:
             cont += 1.0
             if cont >= prox:
-                v = vel / np.linalg.norm(vel)
+                v = vel / math.sqrt(vel[0] * vel[0] + vel[1] * vel[1])
                 emitidos += 1
                 prox += math.pi
                 mejor = None
                 mejor_dot = 0.0
                 for i, w in enumerate(pool):
-                    d = float(np.dot(v, w))
+                    d = v[0] * w[0] + v[1] * w[1]
                     if d < mejor_dot:
                         mejor_dot = d
                         mejor = i

@@ -54,13 +54,13 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
                 cont[j] += 1.0
                 if cont[j] >= prox[j]:
                     prox[j] += math.pi
-                    v = vel[j] / np.linalg.norm(vel[j])
+                    v = vel[j] / math.sqrt(vel[j][0] ** 2 + vel[j][1] ** 2)
                     emitidos += 1
                     fases.append(float(math.atan2(v[1], v[0])))
                     mejor = None
                     mejor_dot = 0.0
                     for i, w in enumerate(pool):
-                        d = float(np.dot(v, w))
+                        d = v[0] * w[0] + v[1] * w[1]
                         if d < mejor_dot:
                             mejor_dot = d
                             mejor = i
@@ -69,7 +69,8 @@ def correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-4, r_disp=0.35):
                         cancelaciones += 1
                     else:
                         pool.append(v.copy())
-        coh[k] = float(np.linalg.norm(np.mean(vs, axis=0)))
+        _m = np.mean(vs, axis=0)
+        coh[k] = math.sqrt(_m[0] * _m[0] + _m[1] * _m[1])
         rk[k] = cancelaciones / emitidos if emitidos else 0.0
         pool_tam[k] = len(pool)
         if k_decoherencia is None and coh[k] < 0.5:
@@ -114,7 +115,7 @@ def correr_nulo(n_emitidos, semilla=3):
         mejor = None
         mejor_dot = 0.0
         for i, w in enumerate(pool):
-            d = float(np.dot(v, w))
+            d = v[0] * w[0] + v[1] * w[1]
             if d < mejor_dot:
                 mejor_dot = d
                 mejor = i

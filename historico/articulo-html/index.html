@@ -85,7 +85,7 @@ section { display: flow-root; }
 <div class="page">
 <h3>Against known references</h3>
 <p><b>Sinai (1970).</b> The dispersing billiard is K-mixing, hence mixing and ergodic, for almost every initial condition [1]. What it guarantees: in the limit n → ∞, time averages converge and correlations decay. What it does not say: at what rate, anything about a finite trajectory of n = 20,000, or anything about F or R.</p>
-<p><b>Young (1998) and Dahlqvist (1996).</b> Young proves exponential decay of correlations for dispersing billiards with finite horizon [7]. Our box has <i>infinite</i> horizon: there are corridors parallel to the walls that never touch the disk. The sharp result for our geometry is Dahlqvist’s [8]: in continuous time, the velocity autocorrelation decays as C(t) ~ c(R)/t, not exponentially. Honest consequence: the “mixing” the detector measures is in <i>collision index</i> (correlation dead in 1 collision), not in continuous time, where there is a ~1/t tail.</p>
+<p><b>Young (1998) and Dahlqvist (1997).</b> Young proves exponential decay of correlations for dispersing billiards with finite horizon [7]. Our box has <i>infinite</i> horizon: there are corridors parallel to the walls that never touch the disk. The sharp result for our geometry is Dahlqvist’s [8]: in continuous time, the velocity autocorrelation decays as C(t) ~ c(R)/t, not exponentially. Honest consequence: the “mixing” the detector measures is in <i>collision index</i> (correlation dead in 1 collision), not in continuous time, where there is a ~1/t tail.</p>
 <p><b>Scatterer-hit rate: a geometric prediction.</b> By the invariant measure of the billiard, the fraction of hits on the disk is the ratio of perimeters (mean-chord formula): rate = 2πr / (8 + 2πr), with mean free time between disk hits ⟨T<sub>disk</sub>⟩ = A<sub>free</sub> / (2r) and mean chord πA<sub>free</sub> / (8 + 2πr), A<sub>free</sub> = 4 − πr².</p>
 <table>
 <tr><th>r</th><th>Geometric</th><th>Ensemble mean</th><th>Difference</th></tr>
@@ -194,6 +194,7 @@ section { display: flow-root; }
 <tr><td>Fraction s &lt; 0.2</td><td>0.1653</td><td>(0.1568, 0.1736)</td><td>0.1813</td><td>0.009</td></tr>
 <tr><td>Variance</td><td>0.9957</td><td>(0.9104, 1.0744)</td><td>1.000</td><td>0.178</td></tr>
 </table>
+<p><small><i>Note:</i> Bootstrap resamples from the data; the CI for D is not the KS null calibration (see text).</small></p>
 <p>Read honestly: the fraction s &lt; 0.2 interval excludes the Poisson value 0.1813 — the deficit of very small spacings is real, the same deviation the KS test sees (maximum at s ≈ 0.035). The variance interval contains 1.000 and excludes 0.178 (GUE) by a huge margin. The D interval is almost degenerate, (0.0344, 0.0344), and that must be explained, not hidden: the bootstrap resamples <i>from</i> the data, so the resampled CDF stays glued to the empirical one and D stays glued to the observed value. That interval only shows the deviation is not driven by a few points; it does <i>not</i> calibrate the null. The correct calibration is the KS p-value (1.7×10<sup>−6</sup>) and a parametric calibration under the Poisson null (2,000 exponential samples of N = 5,906): 95th percentile of the null 0.0175 (≈ 1.36/√N = 0.0177), empirical p of D = 0.0344 is 0.00000. The observed D is ~2× the 5% critical value; the CDF resampling noise (95th percentile 0.0183) gives the same factor, 1.9×.</p>
 <div class="footer">Chaos and mixing detector in the Sinai billiard — December 2026 — page 11 of 19</div>
 </div>
@@ -309,7 +310,7 @@ section { display: flow-root; }
 <p>[5] Mehta, M. L., Random Matrices, 3rd ed., Elsevier (2004).</p>
 <p>[6] Berry, M. V., "Semiclassical theory of spectral rigidity", Proc. R. Soc. Lond. A 400, 229–251 (1985).</p>
 <p>[7] Young, L.-S., "Statistical properties of dynamical systems with some hyperbolicity", Annals of Mathematics (2) 147(3), 585–650 (1998).</p>
-<p>[8] Dahlqvist, P., "The Lyapunov exponent in the Sinai billiard in the small scatterer limit", arXiv:chao-dyn/9601007 (1996).</p>
+<p>[8] Dahlqvist, P., "The Lyapunov exponent in the Sinai billiard in the small scatterer limit", Nonlinearity 10(1), 159–173 (1997), doi:10.1088/0951-7715/10/1/011.</p>
 <div class="footer">Chaos and mixing detector in the Sinai billiard — December 2026 — page 19 of 19</div>
 </div>
 
