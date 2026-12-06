@@ -80,16 +80,12 @@ beams × 8 trajectories × 200 000 collisions):
 README.md
 LICENSE                 # MIT
 requirements.txt        # pinned versions (74/74 tests)
-articulo-arxiv.pdf      # official paper, compiled from arxiv/ (LaTeX), 16 pages
-arxiv-submission.zip    # arXiv submission: .tex + .bbl + .bib + 7 figures
 src/                    # source modules (sinai, detector, spiral, GUE, Pythagoras, Nicomachus)
 tests/                  # 74 automated tests (74/74)
 arxiv/                  # paper source (LaTeX, BibTeX, figures) and compiled PDF
-kaggle/                 # GPU validation notebook, executed notebook and full run log
 app/                    # browser demo (vanilla JS, no dependencies)
 docs/                   # measurements audit, formalization, GUE reinforcement
 informe/                # burst-effect and Pythagoras report + figures + HTML source
-historico/              # Spanish paper version and earlier HTML source of the article
 barrido.csv             # 53-seed sweep data
 ```
 
