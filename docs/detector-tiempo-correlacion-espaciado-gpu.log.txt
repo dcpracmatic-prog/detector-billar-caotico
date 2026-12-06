@@ -1,0 +1,126 @@
+6.8s 1 /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+6.8s 2 _validate(nbdict, ref, version, version_minor, relax_add_props)
+7.6s 3 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.6s 4 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.6s 5 0.00s - to python to disable frozen modules.
+7.6s 6 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.2s 7 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s 8 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s 9 0.00s - to python to disable frozen modules.
+8.2s 10 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+15.1s 11 torch: 2.11.0+cu130
+15.1s 12 CUDA available: True
+15.1s 13 GPU: Tesla T4
+15.1s 14 Total memory (GB): 15.6
+15.2s 15 step  max|dpos|    max|dvel|
+15.2s 16 1  0.000e+00  0.000e+00
+15.2s 17 2  0.000e+00  0.000e+00
+15.2s 18 5  0.000e+00  0.000e+00
+15.2s 19 10  3.331e-16  4.441e-16
+15.2s 20 20  5.165e-13  1.417e-13
+15.3s 21 30  4.103e-09  1.118e-09
+15.3s 22 40  1.760e-05  1.017e-05
+15.3s 23 50  1.240e-01  8.090e-02
+15.3s 24 OK at 20 steps: deviation < 1e-9 (identical to ~1e-16 in the first steps).
+15.3s 25 At 50 steps it is already ~0.1: chaos amplifies 1 ulp like e^(0.75*k).
+15.3s 26 That is why final positions are NOT compared at n=5000: F (a statistic) is compared instead.
+18.4s 27 
+18.4s 28 n=5000: F_numpy=0.5146 F_torch=0.4881 |dF|=0.0264
+18.4s 29 scatterer hits: numpy=1139 torch=1082 (rate ~22% in both)
+18.4s 30 VALIDATION OK: the torch step is the same step as the repo.
+18.6s 31 Beam seed: 20261205; distinct base angles: 1000/1000; distinct initial positions: 1000/1000
+53.9s 32 20000/200000 collisions, 35s, ETA 316s
+88.4s 33 40000/200000 collisions, 70s, ETA 279s
+123.3s 34 60000/200000 collisions, 104s, ETA 244s
+158.4s 35 80000/200000 collisions, 140s, ETA 209s
+192.8s 36 100000/200000 collisions, 174s, ETA 174s
+228.0s 37 120000/200000 collisions, 209s, ETA 139s
+262.5s 38 140000/200000 collisions, 244s, ETA 104s
+297.1s 39 160000/200000 collisions, 278s, ETA 70s
+331.7s 40 180000/200000 collisions, 313s, ETA 35s
+366.3s 41 200000/200000 collisions, 347s, ETA 0s
+366.3s 42 Run: 347s total
+366.3s 43 Beams: 1000, trajectories: 8000, collisions per beam: 200000
+366.3s 44 Total beam steps: 200,000,000
+555.7s 45 C_z(0..10): [ 1.    -0.333 -0.136  0.096 -0.085  0.096 -0.066  0.008  0.014  0.001
+555.7s 46 -0.009]
+555.7s 47 C_z(1) = -0.3333  (CPU: -0.332)
+555.7s 48 C_z(1) per beam: mean -0.3333 +- 0.0020
+555.7s 49 first lag with C_z < 1/e: 1
+555.7s 50 tau_int(z) = 1 + 2*sum C(1..50) = 0.171
+555.7s 51 sum |C_z(0..50)| = 1.991
+555.7s 52 C_v(0..10): [ 1.    -0.333 -0.136  0.096 -0.085  0.095 -0.066  0.009  0.013  0.001
+555.7s 53 -0.009]
+555.7s 54 C_v(1) = -0.3331  (CPU: -0.332)
+555.7s 55 tau_int(v) = 1 + 2*sum C(1..50) = 0.171
+567.4s 56 C_|z|(0..10): [1.    0.106 0.019 0.011 0.009 0.01  0.006 0.002 0.002 0.001 0.002]
+567.4s 57 C_|z|(1) = 0.1055
+599.2s 58 tau_int(|z|) = 1 + 2*sum C(1..50) = 1.376
+599.2s 59 
+599.2s 60 E|z|^2 = 0.1251  (theory 1/M = 0.125)
+599.2s 61 E|z| = 0.3159  (theory 0.3133)
+599.9s 62 P(|z|<0.05) = 0.0188  (theory 0.0198)
+601.8s 63 
+601.8s 64 Total zeros: 3,642,807
+601.8s 65 Rate: 18.21 +- 0.01 per 1,000 collisions
+601.8s 66 Mean spacing: 54.88 +- 0.03 collisions (median 38.0)
+601.8s 67 Zeros per beam: mean 3643 (min 3478, max 3836)
+602.8s 68 
+602.8s 69 k_decoherence: median 22, mean 26.6, Q25 20, Q75 25
+602.8s 70 fraction with k_dec <= 30: 0.921
+602.8s 71 theory ln(1e8)/0.7475 = 24.6
+602.8s 72 
+602.8s 73 Theoretical iid rate (Rayleigh): 19.41 per 1,000
+602.8s 74 Theoretical iid spacing: 51.51
+602.8s 75 Measured / theoretical rate: 0.938
+603.1s 76 
+603.1s 77 KS vs Poisson Exp(1) (CPU, N=3,641,807): D = 0.0358
+603.1s 78 KS vs GUE Wigner (CPU): D = 0.3108
+603.1s 79 fraction s<0.2 (CPU): 0.1577  (Poisson 0.1813, CPU orig 0.1653)
+603.1s 80 Verdict: the spacings are close to Poisson (Poisson-like), NOT exactly Poisson; GUE is overwhelmingly rejected.
+603.3s 81 JSON saved: histograma-datos-v4.json, N=3,641,807, KS D Poisson=0.0358, GUE=0.3108, frac s<0.2=0.1577
+603.9s 82 Figure saved: histograma-espaciados.png (in English)
+604.3s 83 C_z(1) = -0.333; first lag with C_z < 1/e: 1
+604.9s 84 N=3,641,807; mean spacing=54.88 collisions; fraction s<0.2: 0.1577 (Poisson 0.1813)
+605.1s 85 ====================================================================
+605.1s 86 VERDICT: theory vs measured on GPU
+605.1s 87 ====================================================================
+605.1s 88 Quantity                             Theory         Measured (GPU)
+605.1s 89 C_z(1)                          -0.33 (CPU)                -0.3333
+605.1s 90 first lag C_z < 1/e                       1                      1
+605.1s 91 tau_int(z) standard          ~0.2 (signs alternate)                  0.171
+605.1s 92 tau_int(|z|)                           ~1.4                  1.376
+605.1s 93 C_v(1)                          -0.33 (CPU)                -0.3331
+605.1s 94 tau_dec = ln(1e8)/0.7475               24.6              median 22
+605.1s 95 E|z|^2                                0.125                 0.1251
+605.1s 96 E|z|                                 0.3133                 0.3159
+605.6s 97 P(|z|<0.05)                          0.0198                 0.0188
+605.6s 98 zero rate /1000 (iid)                 19.41          18.21 +- 0.01
+605.6s 99 spacing (iid)                         51.51          54.88 +- 0.03
+605.6s 100 C_|z|(1)                     small positive                 0.1055
+605.6s 101 KS vs Poisson (CPU)          D=0.0344 p=1.7e-06           GPU D=0.0358
+605.6s 102 KS vs GUE (CPU)                  D≈0.27 p≈0           GPU D=0.3108
+605.6s 103 fraction s<0.2                Poisson 0.181     0.1577 (CPU 0.165)
+605.6s 104 ====================================================================
+605.6s 105 CONCLUSION:
+605.6s 106 - The spacings are close to Poisson (Poisson-like), NOT exactly Poisson:
+605.6s 107 KS rejects exact Poisson (D=0.0344, p=1.7e-06 on CPU) and GUE is
+605.6s 108 overwhelmingly rejected (D≈0.27, p≈0). The deviation is small
+605.6s 109 (deficit of very small spacings, s≈0.035) and consistent with C(1)=-0.33.
+605.6s 110 - The phasor correlation time is ~1 collision (C_z(1) < 0).
+605.6s 111 - The beam decoherence time is ~21-25 collisions: ANOTHER time.
+605.6s 112 - The old '~20 correlation' was decoherence, not correlation.
+605.6s 113 - The ~53 spacing comes from Rayleigh + local-minimum counting;
+605.6s 114 the difference from 51.5 is the weak correlation C_|z|(1) > 0.
+611.4s 115 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+611.4s 116 cells[i][c] = re.sub('\\\\\|', '|', cell)
+611.6s 117 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+611.6s 118 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+612.4s 119 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+612.5s 120 [NbConvertApp] Writing 179622 bytes to __notebook__.ipynb
+615.2s 121 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+615.8s 122 [NbConvertApp] Support files will be in __results___files/
+615.8s 123 [NbConvertApp] Making directory __results___files
+615.8s 124 [NbConvertApp] Making directory __results___files
+615.8s 125 [NbConvertApp] Making directory __results___files
+615.8s 126 [NbConvertApp] Writing 426853 bytes to __results__.html
