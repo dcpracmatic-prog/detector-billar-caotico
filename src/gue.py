@@ -282,7 +282,7 @@ def calibracion_poisson(n, d_obs, n_boot=2000, semilla=777):
     percentiles y el p-valor empírico (fracción con D >= d_obs).
     Es la calibración correcta de D: el bootstrap por bloques
     remuestrea DE los datos, así que su D se queda pegado al
-    observado (ver gue_refuerzo.md) y no calibra la hipótesis nula.
+    observado (ver docs/gue-reinforcement.md, §3) y no calibra la hipótesis nula.
     Con n=5906 el percentil 95 nulo es ~0.0177 (el valor crítico
     clásico 1.36/sqrt(n)); D=0.0344 es ~2 veces ese valor.
     """

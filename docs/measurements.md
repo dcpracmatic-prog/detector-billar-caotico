@@ -1,10 +1,10 @@
-# MEDICIONES.md — qué mide cada variable y qué es redundante
+# Mediciones: qué mide cada variable y qué es redundante
 
 Auditoría 2026-12-05. Método: para cada variable se decide con álgebra
 y con números si es independiente o si es función determinista de otras
 (o la misma cantidad con otro nombre). Los números citados son los
-medidos: GPU (Tesla T4, 1,000 haces × 8 trayectorias × 200,000 choques,
-3,628,038 ceros) salvo que se diga CPU.
+medidos: GPU (Tesla T4, 1,000 haces × 8 trayectorias × 200,000 choques, semilla 20261205,
+3,642,807 ceros) salvo que se diga CPU.
 
 Regla: una variable es **independiente** si no se puede calcular a partir
 de las demás. Un resumen (media, máximo, fracción) de un objeto ya medido
@@ -15,13 +15,13 @@ no es independiente. Una cantidad que vale algo **por construcción**
 
 | Variable | Definición | ¿Indep.? | Si no, de qué depende |
 |---|---|---|---|
-| C_z(τ) | ⟨z(k+τ) z*(k)⟩ / ⟨\|z\|²⟩, z = media de M velocidades | **sí** | Es el objeto; C_z(1) = −0.3330 es su valor en lag 1 |
+| C_z(τ) | ⟨z(k+τ) z*(k)⟩ / ⟨\|z\|²⟩, z = media de M velocidades | **sí** | Es el objeto; C_z(1) = −0.3333 es su valor en lag 1 |
 | C_z(1) | primer lag | **sí** | Valor primario de C_z(τ) |
 | primer lag con C_z < 1/e (= 1) | primer τ con C_z(τ) < 1/e | no | Funcional de C_z(τ): vale 1 porque C_z(1) = −0.33 < 0.368 |
-| τ_int(z) = 1 + 2ΣC_z(τ) = 0.177 | integral estándar | no | Funcional de C_z(τ); dominado por C_z(1), los términos alternan y se cancelan |
-| Σ\|C_z(0..50)\| = 1.987 | suma de módulos | no | Otro funcional de C_z(τ) |
-| C_v(τ), C_v(1) = −0.3339, τ_int(v) = 0.174 | autocorrelación de UNA velocidad | no | **La misma cantidad medida en una trayectoria sola.** Álgebra: z = (1/M)Σv_j; si las trayectorias están descorrelacionadas, C_z(τ) = media_j C_v,j(τ). Medido CPU: C_z(1) vs C_v(1) difieren 0.003–0.008 (ruido de muestreo, SE ≈ 0.007 a n = 20,000); GPU: −0.3330 vs −0.3339. τ_int(z) vs τ_int(v): 0.177 vs 0.174 |
-| C_z(1) por haz: media ± std | dispersión entre haces | no | Ruido del estimador, no una cantidad nueva (std 0.0019) |
+| τ_int(z) = 1 + 2ΣC_z(τ) = 0.171 | integral estándar | no | Funcional de C_z(τ); dominado por C_z(1), los términos alternan y se cancelan |
+| Σ\|C_z(0..50)\| = 1.991 | suma de módulos | no | Otro funcional de C_z(τ) |
+| C_v(τ), C_v(1) = −0.3331, τ_int(v) = 0.171 | autocorrelación de UNA velocidad | no | **La misma cantidad medida en una trayectoria sola.** Álgebra: z = (1/M)Σv_j; si las trayectorias están descorrelacionadas, C_z(τ) = media_j C_v,j(τ). Medido CPU: C_z(1) vs C_v(1) difieren 0.003–0.008 (ruido de muestreo, SE ≈ 0.007 a n = 20,000); GPU: −0.3333 vs −0.3331. τ_int(z) vs τ_int(v): 0.171 vs 0.171 |
+| C_z(1) por haz: media ± std | dispersión entre haces | no | Ruido del estimador, no una cantidad nueva (std 0.0020) |
 
 ## 2. Rayleigh de |z| (notebook 8b; espiral; superposición)
 
@@ -33,7 +33,7 @@ Todo lo demás es función de σ:
 | σ² = 1/(2M) | 1/16 | **sí** | El único parámetro |
 | E\|z\|² = 2σ² = 1/M | 0.1251 (teoría 0.125) | no | = 2σ² |
 | E\|z\| = σ√(π/2) | 0.3159 (teoría 0.3133) | no | = σ√(π/2); σ sacado de E\|z\|² (0.2512) predice 0.3148 |
-| P(\|z\| < 0.05) = 1 − exp(−a²/2σ²) | 0.0187 (teoría 0.0198) | no | = 1 − exp(−0.05²/2σ²); con el mismo σ predice 0.0196 |
+| P(\|z\| < 0.05) = 1 − exp(−a²/2σ²) | 0.0188 (teoría 0.0198) | no | = 1 − exp(−0.05²/2σ²); con el mismo σ predice 0.0196 |
 | z_media (espiral) | 0.3168 | no | Es E\|z\| en otro módulo |
 | coh_media = E\|C\|, coh_rms = √E\|C\|² | 0.3170 / 0.3544 | no | \|C\| es Rayleigh con el mismo σ: media σ√(π/2) = 0.3133, RMS 1/√M = 0.3536. coh_azar_rms = 1/√M es la teoría, no una medida |
 | z_min | < 0.01 | no | Extremo de n muestras Rayleigh; lo fijan σ y n. No entra en ningún veredicto |
@@ -44,30 +44,30 @@ Todo lo demás es función de σ:
 
 | Variable | Valor medido | ¿Indep.? | Álgebra |
 |---|---|---|---|
-| Tasa de ceros | 18.14 / 1000 choques | **sí** | Una cantidad; predicha 19.41 por Rayleigh iid, ratio 0.934 |
-| Espaciado medio | 55.10 choques | no | **Recíproco de la tasa:** 1000/18.14 = 55.13 (la diferencia es efecto de borde O(1/N)) |
-| Mediana del espaciado | 39.0 | no | Para una exponencial, mediana = media·ln2 = 38.2; el +0.8 es la misma desviación de espaciados pequeños que mide KS D |
-| Ceros totales | 3,628,038 | no | Tasa × (haces × choques) |
-| Ceros por haz (media 3628, mín 3513, máx 3741) | — | no | La tasa por haz; su dispersión es ruido Poisson entre haces |
+| Tasa de ceros | 18.21 / 1000 choques | **sí** | Una cantidad; predicha 19.41 por Rayleigh iid, ratio 0.938 |
+| Espaciado medio | 54.88 choques | no | **Recíproco de la tasa:** 1000/18.21 = 54.91 (la diferencia es efecto de borde O(1/N)) |
+| Mediana del espaciado | 38.0 | no | Para una exponencial, mediana = media·ln2 = 38.0; coincide con lo medido |
+| Ceros totales | 3,642,807 | no | Tasa × (haces × choques) |
+| Ceros por haz (media 3643, mín 3478, máx 3836) | — | no | La tasa por haz; su dispersión es ruido Poisson entre haces |
 | n_ceros (espiral, 375 a n = 20,000) | 375 | no | La misma tasa a otra n (375/20,000·1000 = 18.75) |
 | ceros_por_1000 (barrido) | — | no | n_ceros/n·1000, la misma tasa reescalada |
-| KS D vs Poisson | 0.0356 (CPU 0.0344, p = 1.7e-06) | **sí** | El resumen de la desviación de forma de la CDF de espaciados |
-| KS D vs GUE | 0.3092 (CPU 0.2701) | no | Funcional de la **misma** CDF empírica comparada con otra curva; su valor grande es consecuencia de que la CDF está cerca de Poisson y lejos de GUE |
-| Fracción s < 0.2 | 0.1705 (Poisson 0.1813) | no | F_emp(0.2), **un punto de la misma CDF** cuya desviación máxima es D (en s ≈ 0.035). Medido: F_emp − F_pois = −0.0160 en s = 0.2, −0.0132 en s = 0.5, +0.0097 en s = 2.0: todos puntos de la misma curva de desviación |
+| KS D vs Poisson | 0.0358 (CPU 0.0344, p = 1.7e-06) | **sí** | El resumen de la desviación de forma de la CDF de espaciados |
+| KS D vs GUE | 0.3108 (CPU 0.2701) | no | Funcional de la **misma** CDF empírica comparada con otra curva; su valor grande es consecuencia de que la CDF está cerca de Poisson y lejos de GUE |
+| Fracción s < 0.2 | 0.1577 (Poisson 0.1813) | no | F_emp(0.2), **un punto de la misma CDF** cuya desviación máxima es D (en s ≈ 0.035). En GPU, F_emp − F_pois = −0.0236 en s = 0.2. En el ensamble CPU: F_emp − F_pois = −0.0160 en s = 0.2, −0.0132 en s = 0.5, +0.0097 en s = 2.0: todos puntos de la misma curva de desviación |
 | Varianza de s | 0.9957 (Poisson 1.000) | no | Otro funcional de la misma distribución (momento segundo) |
 | χ² vs Poisson | 30.9 (12 g.l., p = 0.002) | no | Otro funcional de la misma desviación |
 | Media de s normalizados | 1.0000 | no | **Vacuo: es 1 por construcción** (cada ángulo se normaliza por su propia media). Igual para las medias de Δk, Δz, Δphi, Δr, Δθ en Pitágoras: todas 1.0000 por construcción, no son medidas |
-| C_\|z\|(1) | 0.1047 | **sí** | La correlación del módulo; es lo que explica la corrección de la tasa (0.934) y la desviación KS |
-| τ_int(\|z\|) | 1.335 | no | Funcional de C_\|z\|(τ), dominado por C_\|z\|(1): 1 + 2(0.1047 + 0.019 + …) = 1.335 |
+| C_\|z\|(1) | 0.1055 | **sí** | La correlación del módulo; es lo que explica la corrección de la tasa (0.938) y la desviación KS |
+| τ_int(\|z\|) | 1.376 | no | Funcional de C_\|z\|(τ), dominado por C_\|z\|(1): 1 + 2(0.1055 + 0.019 + …) = 1.376 |
 | Tasa teórica iid 19.41 / espaciado 51.51 | — | no | Predicción, no medida: (1/3)(1 − exp(−3a²/2σ²)) con el σ de §2 |
 
 ## 4. Decoherencia (notebook 8d; superposición)
 
 | Variable | Valor medido | ¿Indep.? | Álgebra |
 |---|---|---|---|
-| k_decoherencia (distribución: mediana 21, media 22.8, Q25 20, Q75 25) | mediana 21 | **sí** | Una distribución; su escala la fija ln(1/δ)/λ |
-| ln(1/δ)/λ = 24.6 | teoría | no | Predicción de la escala, no una medida. El cociente medido/teoría es 0.85 a δ = 1e-8 pero 0.32 a δ = 1e-2 (medido 2 vs 6.2): la teoría ignora la desincronización de la secuencia de choques. Es un chequeo de escala, no una constante independiente |
-| Fracción k_dec ≤ 30 = 0.937 | — | no | Resumen de la misma distribución |
+| k_decoherencia (distribución: mediana 22, media 26.6, Q25 20, Q75 25) | mediana 22 | **sí** | Una distribución; su escala la fija ln(1/δ)/λ |
+| ln(1/δ)/λ = 24.6 | teoría | no | Predicción de la escala, no una medida. El cociente medido/teoría es 0.89 a δ = 1e-8 pero 0.32 a δ = 1e-2 (medido 2 vs 6.2): la teoría ignora la desincronización de la secuencia de choques. Es un chequeo de escala, no una constante independiente |
+| Fracción k_dec ≤ 30 = 0.921 | — | no | Resumen de la misma distribución |
 | Media / mediana / cuartiles de k_dec | — | no | Resúmenes de la misma distribución |
 
 ## 5. Detector: F y R (sinai.py, superposicion.py, detector.py)
@@ -140,14 +140,14 @@ Lo que queda cuando se quita todo lo redundante (12 cantidades):
    entera es un solo objeto).
 3. σ_Rayleigh de \|z\| (E\|z\|² = 1/M; fija E\|z\|, P(\|z\| < a), z_media,
    coh_media y coh_rms).
-4. C_\|z\|(1) = +0.105 (memoria del módulo; explica la corrección de
+4. C_\|z\|(1) = +0.1055 (memoria del módulo; explica la corrección de
    la tasa y la desviación KS).
-5. Tasa de ceros 18.14/1000 (o espaciado medio 55.10: son recíprocos;
-   su ratio 0.934 con la predicción iid es la corrección de (4)).
-6. KS D vs Poisson 0.0356 (desviación de forma de la CDF de
+5. Tasa de ceros 18.21/1000 (o espaciado medio 54.88: son recíprocos;
+   su ratio 0.938 con la predicción iid es la corrección de (4)).
+6. KS D vs Poisson 0.0358 (desviación de forma de la CDF de
    espaciados; fracciones, varianza y χ² son la misma desviación
    reexpresada).
-7. Distribución de k_decoherencia (mediana 21; escala ln(1/δ)/λ).
+7. Distribución de k_decoherencia (mediana 22; escala ln(1/δ)/λ).
 8. F → 0.5 (equipartición de energía).
 9. R → 0.5 vía pool acotado (pool_media ~2, pool_max ~11). Matiz de
    auditoría: R es la identidad del mecanismo, no una ley del billar.

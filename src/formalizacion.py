@@ -281,7 +281,7 @@ def veredicto_referencia(med):
     """Veredicto desde las referencias (no desde los umbrales del
     detector). Categorías: REGULAR / CAÓTICO Y MEZCLADO /
     CAÓTICO, SIN MEZCLAR TODAVÍA. Criterios (operativos, documentados
-    en FORMALIZACION.md):
+    en docs/formalization.md, §1.3):
     - REGULAR si no hay choques con el dispersor o lambda < 0.05.
     - CAÓTICO Y MEZCLADO si lambda >= 0.05 y el ángulo es uniforme
       (KS p >= 0.01), E[cos^2] está a 0.02 de 1/2, la correlación

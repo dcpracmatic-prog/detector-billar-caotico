@@ -11,7 +11,7 @@ se desvía de eso es redondeo float64 (eps = 2.2e-16) amplificado,
 como mucho, por el caos (e^{lambda*n}, lambda ~ 0.75/choque).
 
 Bugs encontrados por estas pruebas y corregidos en src/sinai.py
-(ver MEDICIONES.md):
+(ver docs/measurements.md, «Cambios de código»):
 - ángulo 0: división por cero -> ty = -inf, posición -inf/nan.
 - esquina exacta: solo se invertía una componente y se tragaba un
   paso de tiempo cero.

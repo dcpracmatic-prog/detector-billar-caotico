@@ -1,7 +1,7 @@
 """Pruebas de la formalización. Correr con: python3 tests/test_formalizacion.py
 (o con pytest). Los valores codificados son los medidos en
 src/formalizacion.py, con tolerancias que cubren la fluctuación
-entre trayectorias (ver FORMALIZACION.md).
+entre trayectorias (ver docs/formalization.md, §3).
 """
 import math
 import sys

@@ -5,13 +5,26 @@
 \usepackage{graphicx}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{hyperref}
+\hypersetup{
+  pdftitle   = {A chaos and mixing detector in the Sinai billiard:
+                 correlated trajectory ensemble, zeta spiral, and
+                 the Poisson confirmation},
+  pdfauthor  = {Arturo Salvador Balderas Hernandez},
+  pdfsubject = {Nonlinear Dynamics, Mathematical Physics},
+  pdfkeywords= {Sinai billiard, chaos detector, mixing, random matrix theory,
+                 GUE, Poisson statistics, phasor zeros, zeta spiral,
+                 Galperin, Bohigas-Giannoni-Schmit, billiard dynamics},
+}
 \renewcommand{\figurename}{Figure}
 \renewcommand{\tablename}{Table}
 \renewcommand{\refname}{References}
 
 \title{A chaos and mixing detector in the Sinai billiard: correlated trajectory ensemble, zeta spiral, and the Poisson confirmation}
-\author{Arturo Salvador Balderas Hernández\\DC PRACMATIC, December 2026\\ \small Code and data: \url{https://github.com/dcpracmatic-prog/detector-billar-caotico} (MIT license)}
+\author{Arturo Salvador Balderas Hernández\\DC PRACMATIC, December 2026\\
+  \small Code and data: \url{https://github.com/dcpracmatic-prog/detector-billar-caotico}\\
+  \small (MIT license)}
 \date{}
 
 \begin{document}
@@ -170,7 +183,7 @@ Fraction $s > 2$ & 0.1256 & 0.026 & --- & 0.135 \\
 \end{tabular}
 \end{table}
 
-The verdict is clear on one side and qualified on the other: it is not GUE, but it is not exactly Poisson either. A formal Kolmogorov--Smirnov test on the 5,906 normalized spacings rejects exact Poisson: $D = 0.0344$, $p = 1.7\times10^{-6}$ (chi-squared $30.9$, 12 degrees of freedom, $p = 0.002$), while GUE is rejected overwhelmingly: $D = 0.2701$, $p \approx 0$ (chi-squared $31{,}871$, $p \approx 0$). The deviation from Poisson is small --- at most 3.4\% in the cumulative distribution, a deficit of very small spacings, with the maximum deviation at $s \approx 0.035$ --- and it is consistent with the weak short-range correlation of the phasor, $C(1) = -0.33$. The large-$N$ confirmation is the GPU run itself (version 3, 1,000 independent beams, $N = 3{,}641{,}807$ spacings): KS $D = 0.0358$ against the exponential and $D = 0.3108$ against GUE, with fraction $s < 0.2$ of 0.1577 against 0.1813 for Poisson. An independent CPU run at the same scale (500 beams, $N = 1{,}819{,}118$ spacings) gives the same picture: $D = 0.0357$ and $D = 0.3106$, fraction $s < 0.2$ of 0.1568. The spacings are close to Poisson --- Poisson-like, not exactly Poisson --- and GUE is out by an order of magnitude in $D$. The histogram tracks Poisson closely in each bin: for example, at $s = 0.12$ the measured density is 0.848 against 0.882 for Poisson and 0.050 for GUE.
+The verdict is clear on one side and qualified on the other: it is not GUE, but it is not exactly Poisson either. A formal Kolmogorov--Smirnov test on the 5,906 normalized spacings rejects exact Poisson: $D = 0.0344$, $p = 1.7\times10^{-6}$ (chi-squared $30.9$, 12 degrees of freedom, $p = 0.002$), while GUE is rejected overwhelmingly: $D = 0.2701$, $p \approx 0$ (chi-squared $31{,}871$, $p \approx 0$). The deviation from Poisson is small --- at most 3.4\% in the cumulative distribution, a deficit of very small spacings, with the maximum deviation at $s \approx 0.035$ --- and it is consistent with the weak short-range correlation of the phasor, $C(1) = -0.33$. The large-$N$ confirmation is the GPU run itself (1,000 independent beams, $N = 3{,}641{,}807$ spacings): KS $D = 0.0358$ against the exponential and $D = 0.3108$ against GUE, with fraction $s < 0.2$ of 0.1577 against 0.1813 for Poisson. An independent CPU run at the same scale (500 beams, $N = 1{,}819{,}118$ spacings) gives the same picture: $D = 0.0357$ and $D = 0.3106$, fraction $s < 0.2$ of 0.1568. The spacings are close to Poisson --- Poisson-like, not exactly Poisson --- and GUE is out by an order of magnitude in $D$. The histogram tracks Poisson closely in each bin: for example, at $s = 0.12$ the measured density is 0.848 against 0.882 for Poisson and 0.050 for GUE.
 
 \begin{figure}[htbp]
 \centering
@@ -180,7 +193,7 @@ The verdict is clear on one side and qualified on the other: it is not GUE, but 
 
 \subsection{Timescale validation on GPU}\label{sec:timescales}
 
-To validate the timescales, we ran massive GPU simulations (3.6 million zeros). We measured the phasor correlation time to be $\sim$1 collision ($C_z(1) = -0.3333$), while beam decoherence has median 22 collisions (mean 26.6; theory $\ln(1/\delta)/\lambda \approx 24.6$). The $\sim$55-collision spacing follows purely from the Rayleigh statistics of local minima. The run used a Tesla T4, 189~s, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions, with 3,642,807 zeros in total. Version 3 of the run uses 1,000 truly independent beams (seed 20261205); version 1 had only 16 distinct beams repeated $\sim$62 times each, so its central values are kept as reference but its error bars assumed an independence that did not hold. The scale argument is even stronger with the measured numbers: the correlation time ($\sim$1 collision) is far below the mean spacing between zeros ($\sim$55 collisions), so the zeros do not see each other and the spacings carry no memory.
+To validate the timescales, we ran massive GPU simulations (3.6 million zeros). We measured the phasor correlation time to be $\sim$1 collision ($C_z(1) = -0.3333$), while beam decoherence has median 22 collisions (mean 26.6; theory $\ln(1/\delta)/\lambda \approx 24.6$). The $\sim$55-collision spacing follows purely from the Rayleigh statistics of local minima. The run used a Tesla T4, 1,000 beams $\times$ 8 trajectories $\times$ 200,000 collisions, with 3,642,807 zeros in total. The run uses 1,000 truly independent beams (seed 20261205), each with its own base angle and starting position. The scale argument is even stronger with the measured numbers: the correlation time ($\sim$1 collision) is far below the mean spacing between zeros ($\sim$55 collisions), so the zeros do not see each other and the spacings carry no memory.
 
 \begin{table}[htbp]
 \centering
@@ -205,7 +218,7 @@ $k_{\mathrm{decoherence}}$ ($\ln(1/\delta)/\lambda$) & 24.6 & median 22 (mean 26
 \end{tabular}
 \end{table}
 
-The remaining numbers agree as well: median spacing 38.0 collisions, mean decoherence 26.6, quartiles $Q_{25} = 20$, $Q_{75} = 25$, fraction with $k_{\mathrm{dec}} \leq 30$ of 0.921, and measured-to-theory rate ratio 0.938. The mean decoherence rose from 22.8 in version 1 to 26.6 while the median barely moved (21 $\to$ 22): with varied starting positions the decoherence distribution has a long right tail --- some beams take much longer to open up. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
+The remaining numbers agree as well: median spacing 38.0 collisions, mean decoherence 26.6, quartiles $Q_{25} = 20$, $Q_{75} = 25$, fraction with $k_{\mathrm{dec}} \leq 30$ of 0.921, and measured-to-theory rate ratio 0.938. The mean decoherence is 26.6 (median 22): with varied starting positions the decoherence distribution has a long right tail --- some beams take much longer to open up. The independent CPU run at the same scale (500 beams, 1,819,618 zeros) gives the same values within 0.3\% (rate 18.20, spacing 54.94, $C_z(1) = -0.3332$), so the GPU numbers are not a hardware artifact.
 
 Reading the table: the rate and the mean spacing are reciprocals of each other (1000/18.21 = 54.91 against 54.88 measured); $E|z|^2$, $E|z|$ and $P(|z| < 0.05)$ are three views of a single Rayleigh $\sigma$ ($\sigma^2 = 1/16$, fixed by $M = 8$); the KS $D$, the fraction $s < 0.2$, the variance and $\chi^2$ are functionals of one empirical spacing CDF. The twelve independent quantities of the project are listed in \texttt{docs/measurements.md}. $F$ and $R$, by contrast, are independent of each other (correlation 0.062 across the 50 chaotic rows of the seed sweep; $F$ converges as $1/\sqrt{n}$, $R$ as pool/emitted $\sim 1/n$). $C_v(1)$ is the same quantity as $C_z(1)$ measured on a single trajectory (they differ by 0.0002).
 
@@ -218,7 +231,7 @@ Reading the table: the rate and the mean spacing are reciprocals of each other (
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{histograma-espaciados.png}
-\caption{Histogram of the $N = 3{,}641{,}807$ spacings between zeros on GPU, normalized, against the exponential (Poisson) curve. Mean spacing 54.88 collisions. KS $D = 0.0358$ against Poisson and $D = 0.3108$ against GUE; fraction $s < 0.2$ is 0.1577 (Poisson 0.1813). Close to Poisson, not exactly Poisson; GUE rejected. The data are the GPU re-run (version 5), same protocol and seed (20261205) as version 3, which it reproduces exactly (same $N$, same KS distances).}
+\caption{Histogram of the $N = 3{,}641{,}807$ spacings between zeros on GPU, normalized, against the exponential (Poisson) curve. Mean spacing 54.88 collisions. KS $D = 0.0358$ against Poisson and $D = 0.3108$ against GUE; fraction $s < 0.2$ is 0.1577 (Poisson 0.1813). Close to Poisson, not exactly Poisson; GUE rejected. The data are the GPU run (seed 20261205, 1,000 independent beams).}
 \end{figure}
 
 
@@ -348,7 +361,7 @@ The publishable result is the negative one, and it is a confirmation rather than
 
 \section{Reproducibility}
 
-All the code, the sweep data and the figures are in the detector-billar-caotico repository (MIT license). The results were produced with Python 3.13, NumPy 1.26.4, SciPy 1.14.1 and Matplotlib 3.9.2, pinned in \texttt{requirements.txt}; with these versions the 74 automated tests pass. The step function does not call BLAS: dot products and norms are plain Python floats, because different BLAS builds round the last bit differently and chaos amplifies that into different integer counts (an earlier version of the code gave 1,389 emitted vectors with the PyPI NumPy wheel instead of 1,404). The statistics ($R$, $F$, zero rate, KS distances) agree within their stated uncertainties. The commands reproduce every result in this article:
+All the code, the sweep data and the figures are in the detector-billar-caotico repository (MIT license). The results were produced with Python 3.13, NumPy 1.26.4, SciPy 1.14.1 and Matplotlib 3.9.2, pinned in \texttt{requirements.txt}; with these versions the 74 automated tests pass. The step function does not call BLAS: dot products and norms are plain Python floats, because different BLAS builds round the last bit differently and chaos amplifies that into different integer counts (the PyPI NumPy wheel gives 1,389 emitted vectors instead of 1,404). The statistics ($R$, $F$, zero rate, KS distances) agree within their stated uncertainties. The commands reproduce every result in this article:
 
 \begin{itemize}
 \item \texttt{python3 src/detector.py} --- the detector: $F$, $R$, phase coherence and $|Z_{\mathrm{Nic}}|$.
@@ -361,13 +374,11 @@ All the code, the sweep data and the figures are in the detector-billar-caotico 
 \item \texttt{python3 src/formalizacion.py} --- the formalization: definitions, references and the detector against the reference criteria.
 \end{itemize}
 
-{\sloppy
-The GPU timescale validation is the Kaggle notebook \url{kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb} (Tesla T4, 189~s, 1,000 independent beams $\times$ 8 trajectories $\times$ 200,000 collisions, seed 20261205). The executed run is saved as \url{kaggle/detector-tiempo-correlacion-espaciado-gpu-v3-ejecutado.ipynb} (13 cells, 8 code cells executed), and its full log as \texttt{kaggle/salida-v3-gpu.txt}. Kernel: \url{https://www.kaggle.com/code/dcpracmatic/detector-tiempo-correlacion-espaciado-gpu}, version 3.
-\par}
+The GPU timescale validation is \path{detector-tiempo-correlacion-espaciado-gpu.ipynb}, included in this deposit (Tesla~T4, 1,000 independent beams $\times$ 8 trajectories $\times$ 200,000 collisions, seed 20261205; 14~cells). The full execution log is \path{detector-tiempo-correlacion-espaciado-gpu-log.txt}, also included. The histogram data are in \texttt{kaggle/histograma-datos.json} in the repository.
 
 The automated tests cover the detector (11/11), the spiral (11/11), Nicomachus (8/8), Pythagoras 3D (4/4), the simulator (16/16), GUE (10/10) and the formalization (14/14) --- 74/74 in total --- and run with \texttt{python3 tests/test\_*.py}. The numbers in this article correspond to $M = 8$ trajectories, $\delta = 10^{-8}$, $\sigma = 0.5$, scatterer radius 0.35, base angle 0.4321 and $n = 20{,}000$ collisions, except where another value is stated.
 
-Seeds and verifiable data. The 16-angle ensemble uses \texttt{ANGULOS} in \texttt{src/gue.py}, generated with \texttt{numpy.random.default\_rng(12345)}. The GPU run (version 3) uses seed 20261205: base angles uniform in $[0, 2\pi)$ and starting positions uniform in $[-0.9, 0.9]^2$ outside the scatterer ($|p| > 0.40$), so the 1,000 beams are truly independent. The code and data are in the repository at GitHub tag \texttt{v1.0-arxiv}. How each main number is reproduced: $F$ and $R$ from \texttt{src/detector.py}; the spiral and its zeros from \texttt{src/espiral.py}; the GUE test, bootstrap and threshold sensitivity from \texttt{src/gue.py} and \texttt{tests/test\_gue.py}; Pythagoras 3D from \texttt{src/pitagoras3d.py}; the formalization tables from \texttt{src/formalizacion.py}; the GPU timescales from the Kaggle notebook version 3 and \texttt{kaggle/salida-v3-gpu.txt}; the independence audit of the measurements from \texttt{docs/measurements.md}.
+Seeds and verifiable data. The 16-angle ensemble uses \texttt{ANGULOS} in \texttt{src/gue.py}, generated with \texttt{numpy.random.default\_rng(12345)}. The GPU run uses seed 20261205: base angles uniform in $[0, 2\pi)$ and starting positions uniform in $[-0.9, 0.9]^2$ outside the scatterer ($|p| > 0.40$), so the 1,000 beams are truly independent. The code and data are in the repository at \url{https://github.com/dcpracmatic-prog/detector-billar-caotico}. How each main number is reproduced: $F$ and $R$ from \texttt{src/detector.py}; the spiral and its zeros from \texttt{src/espiral.py}; the GUE test, bootstrap and threshold sensitivity from \texttt{src/gue.py} and \texttt{tests/test\_gue.py}; Pythagoras 3D from \texttt{src/pitagoras3d.py}; the formalization tables from \texttt{src/formalizacion.py}; the GPU timescales from the Kaggle notebook in \texttt{kaggle/}; the independence audit of the measurements from \texttt{docs/measurements.md}.
 
 
 \appendix

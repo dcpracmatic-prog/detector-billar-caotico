@@ -1,6 +1,6 @@
 """Pruebas del refuerzo GUE vs Poisson.
 
-Valores medidos 2026-12-05 (ver gue_refuerzo.md), ensamble de 16
+Valores medidos 2026-12-05 (ver docs/gue-reinforcement.md, §1), ensamble de 16
 ángulos, n=20,000 cada uno, semilla default_rng(12345), M=8,
 delta=1e-8, r=0.35, sigma=0.5, umbral 0.05:
 - 5,922 ceros, 5,906 espaciados normalizados.

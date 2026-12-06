@@ -8,9 +8,9 @@ A practical detector that classifies a billiard trajectory as **regular**,
 Poisson-like distribution (KS D = 0.0344 against Poisson,
 D = 0.2701 against GUE), confirmed at large N with 3.6 million spacings.
 
-Paper: `articulo-arxiv.pdf` (16 pages, compiled from LaTeX in `arxiv/`)  
+Paper: `arxiv/articulo-arxiv.pdf` (16 pages, compiled from LaTeX in `arxiv/`)  
 Code and data: this repository (MIT license)  
-GPU validation: `kaggle/detector-tiempo-correlacion-espaciado-gpu-v3-ejecutado.ipynb`
+GPU validation: `kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb`
 
 ---
 
@@ -32,8 +32,8 @@ python3 -m pytest tests/ -q
 Integer counts (emitted vectors, number of zeros) are deterministic:
 the step function uses plain Python floats for dot products and norms,
 not BLAS, because different BLAS builds round the last bit differently
-and chaos amplifies that into different counts (an earlier version gave
-1,389 emitted vectors with the PyPI NumPy wheel instead of 1,404).
+and chaos amplifies that into different counts (the PyPI NumPy wheel gives
+1,389 emitted vectors instead of 1,404).
 `requirements.txt` pins the exact versions the 74 tests were run with.
 
 Browser demo (no install): open `app/index.html`.
@@ -70,7 +70,7 @@ python3 src/formalizacion.py     # definitions and reference comparison
 
 GPU timescale validation (Tesla T4, seed 20261205, 1 000 independent
 beams × 8 trajectories × 200 000 collisions):
-`kaggle/detector-tiempo-correlacion-espaciado-gpu-v3-ejecutado.ipynb`
+`kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb`
 
 ---
 
@@ -83,6 +83,7 @@ requirements.txt        # pinned versions (74/74 tests)
 src/                    # source modules (sinai, detector, spiral, GUE, Pythagoras, Nicomachus)
 tests/                  # 74 automated tests (74/74)
 arxiv/                  # paper source (LaTeX, BibTeX, figures) and compiled PDF
+kaggle/                   # GPU validation notebook (Jupyter, Tesla T4) + histogram data
 app/                    # browser demo (vanilla JS, no dependencies)
 docs/                   # measurements audit, formalization, GUE reinforcement
 informe/                # burst-effect and Pythagoras report + figures + HTML source
