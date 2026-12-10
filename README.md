@@ -14,6 +14,28 @@ GPU validation: `kaggle/detector-tiempo-correlacion-espaciado-gpu.ipynb`
 
 ---
 
+## Install (PyPI)
+
+```bash
+pip install detector-billar-caotico
+```
+
+The package source lives in its own repository: https://github.com/dcpracmatic-prog/cabi.git
+
+Requires Python 3.10–3.12 and NumPy < 2 (NumPy 2.x changes the integer counts).
+
+```python
+from detector_billar_caotico import correr_superposicion, veredicto
+
+r = correr_superposicion(n=20000, base=0.4321, m=8, delta=1e-8, r_disp=0.35)
+print(r["R"], r["F_media"])
+print(veredicto(r))
+```
+
+Command line: `detector-billar-caotico --angulo 0.4321 --n 20000`
+
+---
+
 ## Quick start
 
 ```bash
